@@ -25,10 +25,9 @@
         <div class="mx-auto flex min-h-16 max-w-[1600px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
 
             <!-- Brand -->
-            <a href="#" aria-label="WEATHER OS — home"
-                class="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+            <a href="#" class="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
                 <span class="grid size-9 place-items-center rounded-xl border border-border bg-surface">
-                    <svg viewBox="0 0 32 32" class="size-[22px]">
+                    <svg viewBox="0 0 32 32" class="size-5.5">
                         <circle cx="21" cy="10.5" r="4.6" fill="none" stroke="#C5E85A" stroke-width="1.8" />
                         <path d="M21 3.4v1.7M27.9 10.5h-1.7M26 5.5l-1.2 1.2" stroke="#C5E85A" stroke-width="1.8" stroke-linecap="round" />
                         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"
@@ -74,45 +73,54 @@
 
     <main class="mx-auto w-full max-w-[1600px] flex-1 space-y-5 px-4 py-5 sm:px-6 sm:py-6">
 
-        <!--==================#2 WORLD MAP ==================-->
+        <!--==================#2 WORLD MAP & HERO ==================-->
         <!--==================================================-->
-        <section aria-label="World overview and selected location" class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
+        <section class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
 
+            <!--==================#2-1 MAP ==================-->
             <div id="map" data-map-library="leaflet" data-map-provider="openfreemap" data-map-style="dark" data-center-lat="52.52" data-center-lon="13.40" data-zoom="3" class="relative h-85 overflow-hidden rounded-2xl border border-border/70 bg-[#0B0E0C] sm:h-115 xl:h-auto">
 
-                <!--==================#2-1 MAP ==================-->
+                <!--=======#2-1-1 MAP PLACEHOLDER =======-->
                 <div id="leaflet-map" class="absolute inset-0 z-0"></div>
 
-
+                <!--=======#2-1-2 MAP VIGNETTE  =======-->
                 <div class="map-vignette pointer-events-none absolute inset-0"></div>
 
-                <!-- View label -->
+                <!--=======#2-1-3 LABEL =======-->
                 <div class="chip absolute left-3 top-3 z-10 backdrop-blur-sm flex items-center">
                     <span class="size-1.5 animate-pulse-soft rounded-full bg-primary"></span>
                     <span>GLOBAL OVERVIEW · LIVE</span>
                 </div>
 
-                <!-- Map control panel -->
+                <!--=======#2-1-4 CONTROL PANEL =======-->
                 <div class="absolute right-3 top-3 z-10 flex flex-col gap-1 rounded-xl border border-border/80 bg-background/85 p-1.5 backdrop-blur-sm">
+
+                    <!-- zoom in -->
                     <button type="button" class="icon-btn size-8">
                         <svg class="icon size-3.5" viewBox="0 0 24 24">
                             <path d="M5 12h14" />
                             <path d="M12 5v14" />
                         </svg>
                     </button>
+
+                    <!-- zoom out -->
                     <button type="button" class="icon-btn size-8">
                         <svg class="icon size-3.5" viewBox="0 0 24 24">
                             <path d="M5 12h14" />
                         </svg>
                     </button>
                     <span class="mx-1.5 h-px bg-border/80"></span>
-                    <button type="button" class="icon-btn size-8" aria-label="Reset map view">
+
+                    <!-- reload -->
+                    <button type="button" class="icon-btn size-8">
                         <svg class="icon size-3.5" viewBox="0 0 24 24">
                             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                             <path d="M3 3v5h5" />
                         </svg>
                     </button>
-                    <button type="button" class="icon-btn size-8" aria-label="Map layers">
+
+                    <!-- mode -->
+                    <button type="button" class="icon-btn size-8">
                         <svg class="icon size-3.5" viewBox="0 0 24 24">
                             <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
                             <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
@@ -137,53 +145,53 @@
                     </ul>
                 </div>
 
-                <!-- Coordinates readout -->
-                <p class="absolute bottom-3.5 right-3 z-10 hidden font-mono text-[10px] tracking-wide text-text-secondary/90 sm:block">
-                    52.5200° N · 13.4050° E — BERLIN, DE
-                </p>
             </div>
 
-            <!-- ---------------- D · Selected location panel ---------------- -->
             <!-- Forecast API binding: api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41 -->
-            <aside class="card flex min-w-0 flex-col overflow-hidden" aria-label="Current weather in Berlin"
-                data-location="berlin" data-lat="52.52" data-lon="13.40" data-timezone="Europe/Berlin">
 
-                <!-- Panel header -->
+
+            <!--==================#2-2 HERO ==================-->
+            <aside class="card flex min-w-0 flex-col overflow-hidden" data-location="berlin" data-lat="52.52" data-lon="13.40" data-timezone="Europe/Berlin">
+
+                <!--=======#2-2-1 PANEL HEADER =======-->
                 <div class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                     <p class="flex items-center gap-2">
                         <span class="size-1.5 animate-pulse-soft rounded-full bg-primary"></span>
                         <span class="font-mono text-[10px] font-semibold tracking-[0.22em] text-text-secondary">SELECTED LOCATION</span>
                     </p>
+
+                    <!-- local time -->
                     <span class="chip">
                         <svg class="icon size-3" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 6v6l4 2" />
                         </svg>
-                        LOCAL 14:32
+                        LOCAL 
+                        <span id="selectTime"></span>
                     </span>
                 </div>
 
-                <!-- Hero conditions -->
+                <!--=======#2-2-2 SELECTED CONDITIONS =======-->
                 <div class="flex items-center justify-between gap-3 px-5 pb-5 pt-4">
                     <div class="min-w-0">
-                        <h1 class="flex items-center gap-2 text-[19px] font-bold tracking-tight">
+                        <h1 id="" class="flex items-center gap-2 text-[19px] font-bold tracking-tight">
                             <svg class="icon size-4 text-primary" viewBox="0 0 24 24">
                                 <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
                                 <circle cx="12" cy="10" r="3" />
                             </svg>
-                            Berlin, Germany
+                            <span id="selectName"></span>
                         </h1>
                         <p class="mt-1 font-mono text-[10.5px] tracking-wider text-text-secondary">
-                            52.5200° N · 13.4050° E · 34 M
+                            <span id="selectLat"></span>° N · <span id="selectLong"></span>° E · <span id="selectElevation"></span> M
                         </p>
 
                         <div class="mt-3 flex items-end gap-1">
-                            <span class="text-[64px] font-extralight leading-[0.9] tracking-tighter tabular-nums">18</span>
+                            <span id="selectTemperature" class="text-[64px] font-extralight leading-[0.9] tracking-tighter tabular-nums"></span>
                             <span class="pb-1 text-[28px] font-extralight leading-none text-text-secondary">°C</span>
                         </div>
 
                         <p class="mt-3 flex items-center gap-2 text-[15px] font-medium">
-                            <svg class="icon size-[18px] text-primary" viewBox="0 0 24 24">
+                            <svg class="icon size-4.5 text-primary" viewBox="0 0 24 24">
                                 <path d="M12 2v2" />
                                 <path d="m4.93 4.93 1.41 1.41" />
                                 <path d="M20 12h2" />
@@ -200,26 +208,26 @@
                                     <path d="m5 12 7-7 7 7" />
                                     <path d="M12 19V5" />
                                 </svg>
-                                H 19°
+                                H <span id="selectHigh"></span>°
                             </span>
                             <span class="chip">
                                 <svg class="icon size-3" viewBox="0 0 24 24">
                                     <path d="M12 5v14" />
                                     <path d="m19 12-7 7-7-7" />
                                 </svg>
-                                L 9°
+                                L <span id="selectLow"></span>°
                             </span>
                             <span class="chip">
                                 <svg class="icon size-3" viewBox="0 0 24 24">
                                     <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0" />
                                 </svg>
-                                FEELS 16°
+                                FEELS <span id="selectFell"></span>°
                             </span>
                         </div>
                     </div>
 
                     <!-- Hero weather illustration -->
-                    <svg viewBox="0 0 64 64" class="h-[86px] w-[86px] shrink-0">
+                    <svg viewBox="0 0 64 64" class="h-21.5 w-21.5 shrink-0">
                         <circle cx="43" cy="19" r="10.5" fill="none" stroke="#C5E85A" stroke-width="2.6" />
                         <path d="M43 3v5M57 19h-5M52.8 9.2l3.2-3.2M33.2 9.2 30 6" stroke="#C5E85A" stroke-width="2.4" stroke-linecap="round" />
                         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"
@@ -238,8 +246,8 @@
                             </svg>
                             <span class="metric-label">Humidity</span>
                         </p>
-                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums">62%</p>
-                        <p class="mt-0.5 text-[11px] text-text-secondary">Dew point 11°</p>
+                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectHumidity"></span>%</p>
+                        <p class="mt-0.5 text-[11px] text-text-secondary">Dew point <span id="selectDew"></span>°</p>
                     </div>
 
                     <div class="bg-surface px-4 py-3" data-metric="wind">
@@ -251,8 +259,8 @@
                             </svg>
                             <span class="metric-label">Wind</span>
                         </p>
-                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums">14 km/h</p>
-                        <p class="mt-0.5 text-[11px] text-text-secondary">NW · Gusts 28</p>
+                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectWindSpeed"></span> km/h</p>
+                        <p class="mt-0.5 text-[11px] text-text-secondary">NW · Gusts <span id="selectNWGust"></span></p>
                     </div>
 
                     <div class="bg-surface px-4 py-3" data-metric="uv">
@@ -270,8 +278,8 @@
                             </svg>
                             <span class="metric-label">UV Index</span>
                         </p>
-                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums">4</p>
-                        <p class="mt-0.5 text-[11px] text-text-secondary">Moderate</p>
+                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectUVIndex"></span></p>
+                        <p class="mt-0.5 text-[11px] text-text-secondary"><span id="selectUVDescription"></span></p>
                     </div>
 
                     <div class="bg-surface px-4 py-3" data-metric="visibility">
@@ -344,7 +352,7 @@
         <!-- ==================================================================
              E · HOURLY FORECAST (horizontally scrollable on small screens)
              ================================================================== -->
-        <section class="card overflow-hidden" aria-label="Hourly forecast" data-forecast="hourly">
+        <section class="card overflow-hidden" data-forecast="hourly">
             <header class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                 <h2 class="section-title">Hourly Forecast</h2>
                 <p class="text-xs text-text-secondary">Next 8 hours · Berlin</p>
@@ -353,10 +361,10 @@
             <div class="scroll-x overflow-x-auto">
                 <ol class="flex min-w-full" role="list">
                     <!-- Current hour (lime highlight) -->
-                    <li class="relative flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="relative flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="14:00" data-temp="18" data-precip="20">
                         <span class="absolute inset-x-0 top-0 h-0.5 bg-primary"></span>
-                        <span class="absolute inset-0 bg-primary/[0.06]"></span>
+                        <span class="absolute inset-0 bg-primary/6"></span>
                         <span class="relative font-mono text-[10px] font-semibold tracking-[0.14em] text-primary">NOW</span>
                         <svg class="icon relative size-5 text-text" viewBox="0 0 24 24">
                             <path d="M12 2v2" />
@@ -375,7 +383,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="15:00" data-temp="18" data-precip="20">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">15:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -395,7 +403,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="16:00" data-temp="17" data-precip="30">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">16:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -410,7 +418,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="17:00" data-temp="15" data-precip="60">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">17:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -428,7 +436,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="18:00" data-temp="14" data-precip="55">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">18:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -446,7 +454,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="19:00" data-temp="13" data-precip="40">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">19:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -467,7 +475,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="20:00" data-temp="12" data-precip="25">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">20:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -482,7 +490,7 @@
                         </span>
                     </li>
 
-                    <li class="flex w-[78px] flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-[94px]"
+                    <li class="flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5"
                         data-time="21:00" data-temp="11" data-precip="10">
                         <span class="font-mono text-[10px] font-medium tracking-[0.14em] text-text-secondary">21:00</span>
                         <svg class="icon size-5 text-text" viewBox="0 0 24 24">
@@ -503,7 +511,7 @@
         <!-- ==================================================================
              F · 7-DAY FORECAST (compact table rows with temperature ranges)
              ================================================================== -->
-        <section class="card overflow-hidden" aria-label="7-day forecast" data-forecast="daily">
+        <section class="card overflow-hidden" data-forecast="daily">
             <header class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                 <h2 class="section-title">7-Day Forecast</h2>
                 <span class="chip">BERLIN · °C</span>
@@ -697,7 +705,7 @@
         <!-- ==================================================================
              G · WEATHER INSIGHTS (CSS / SVG data visualizations)
              ================================================================== -->
-        <section aria-label="Weather insights" class="space-y-4">
+        <section class="space-y-4">
             <div class="flex items-center justify-between px-1">
                 <h2 class="section-title">Weather Insights</h2>
                 <p class="text-xs text-text-secondary">Detailed conditions · Berlin</p>
@@ -722,7 +730,7 @@
                     </header>
 
                     <div class="grid place-items-center">
-                        <svg viewBox="0 0 140 140" class="h-[150px] w-[150px]" role="img" aria-label="Wind compass — north-west at 315 degrees">
+                        <svg viewBox="0 0 140 140" class="h-37.5 w-37.5" role="img">
                             <circle cx="70" cy="70" r="54" fill="none" stroke="#3A423B" stroke-width="1.5" opacity="0.7" />
                             <!-- ticks -->
                             <path d="M70 16v7M117 70h7M70 124v7M16 70h7" stroke="#929B91" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
@@ -768,8 +776,8 @@
                         <span class="chip">62% RH</span>
                     </header>
 
-                    <div class="relative mx-auto grid h-[150px] w-[150px] place-items-center">
-                        <svg viewBox="0 0 140 140" class="h-full w-full" role="img" aria-label="Relative humidity 62 percent">
+                    <div class="relative mx-auto grid h-37.5 w-37.5 place-items-center">
+                        <svg viewBox="0 0 140 140" class="h-full w-full" role="img">
                             <circle cx="70" cy="70" r="54" fill="none" stroke="#3A423B" stroke-width="9" opacity="0.45" />
                             <circle cx="70" cy="70" r="54" fill="none" stroke="#C5E85A" stroke-width="9" stroke-linecap="round"
                                 pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 70 70)" class="draw-chart" />
@@ -817,7 +825,7 @@
                     </header>
 
                     <div class="grid place-items-center">
-                        <svg viewBox="0 0 180 104" class="h-[150px] w-auto" role="img" aria-label="UV index gauge — 4 of 11, moderate">
+                        <svg viewBox="0 0 180 104" class="h-37.5 w-auto" role="img">
                             <path d="M20 92 A70 70 0 0 1 160 92" fill="none" stroke="#3A423B" stroke-width="9" stroke-linecap="round" opacity="0.45" />
                             <path d="M20 92 A70 70 0 0 1 60.9 28.3" fill="none" stroke="#C5E85A" stroke-width="9" stroke-linecap="round"
                                 pathLength="100" stroke-dasharray="36.4 100" class="draw-chart" />
@@ -863,7 +871,7 @@
                     </header>
 
                     <div class="grid place-items-center">
-                        <svg viewBox="0 0 200 112" class="h-[150px] w-auto" role="img" aria-label="Sun position arc — sunrise 07:48, sunset 15:38">
+                        <svg viewBox="0 0 200 112" class="h-37.5 w-auto" role="img">
                             <path d="M22 88 A78 78 0 0 1 178 88" fill="none" stroke="#3A423B" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.75" />
                             <line x1="8" y1="88" x2="192" y2="88" stroke="#3A423B" stroke-width="1.5" opacity="0.8" />
                             <circle cx="22" cy="88" r="2.2" fill="#929B91" />
@@ -904,7 +912,7 @@
                         <span class="chip">3.2 MM</span>
                     </header>
 
-                    <div class="flex h-[104px] items-end gap-1.5 px-0.5" role="img" aria-label="Expected precipitation per hour, peaking at 1.2 millimetres at 18:00">
+                    <div class="flex h-26 items-end gap-1.5 px-0.5" role="img">
                         <div class="flex h-full min-w-0 flex-1 items-end" title="15:00 · 0.0 mm">
                             <div class="bar-grow w-full rounded-[3px] bg-primary/70 h-[6%]" style="animation-delay: 0ms;"></div>
                         </div>
@@ -968,11 +976,11 @@
                         <span class="chip">1014 HPA</span>
                     </header>
 
-                    <div class="flex h-[104px] flex-col justify-center gap-3">
+                    <div class="flex h-26 flex-col justify-center gap-3">
                         <p class="text-[26px] font-semibold leading-none tabular-nums">
                             1014<span class="ml-1 text-xs font-medium text-text-secondary">hPa</span>
                         </p>
-                        <svg viewBox="0 0 200 56" class="h-[56px] w-full" role="img" aria-label="Pressure trend over 24 hours, easing from 1017 to 1015 hectopascals">
+                        <svg viewBox="0 0 200 56" class="h-14 w-full" role="img">
                             <line x1="0" y1="40" x2="200" y2="40" stroke="#3A423B" stroke-width="1" stroke-dasharray="2 4" opacity="0.8" />
                             <text x="4" y="36.5" font-size="7" fill="#929B91">1014</text>
                             <path d="M0 16 27.7 20.8 55.4 25.6 83.1 32 110.9 38.4 138.6 40 166.3 37.6 194 33.6 V56 H0 Z" fill="#C5E85A" opacity="0.08" />
@@ -997,9 +1005,8 @@
         </section>
     </main>
 
-    <!-- ==================================================================
-         FOOTER
-         ================================================================== -->
+    <!--==================# FOOTER ==================-->
+    <!--==================================================-->
     <footer class="border-t border-border/60">
         <div class="mx-auto flex max-w-[1600px] flex-col gap-1.5 px-4 py-4 text-[11px] text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <p>
@@ -1014,4 +1021,5 @@
 
 </body>
 <script type="module" src="assets/JavaScript/main.js"></script>
+
 </html>

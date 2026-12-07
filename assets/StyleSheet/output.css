@@ -250,6 +250,18 @@
   .top-3 {
     top: calc(var(--spacing) * 3);
   }
+  .top-3\.5 {
+    top: calc(var(--spacing) * 3.5);
+  }
+  .top-10 {
+    top: calc(var(--spacing) * 10);
+  }
+  .top-12 {
+    top: calc(var(--spacing) * 12);
+  }
+  .top-15 {
+    top: calc(var(--spacing) * 15);
+  }
   .-right-0 {
     right: 0px;
   }
@@ -270,6 +282,9 @@
   }
   .left-3\.5 {
     left: calc(var(--spacing) * 3.5);
+  }
+  .left-10 {
+    left: calc(var(--spacing) * 10);
   }
   .z-0 {
     z-index: 0;
@@ -383,9 +398,17 @@
     width: calc(var(--spacing) * 4);
     height: calc(var(--spacing) * 4);
   }
+  .size-4\.5 {
+    width: calc(var(--spacing) * 4.5);
+    height: calc(var(--spacing) * 4.5);
+  }
   .size-5 {
     width: calc(var(--spacing) * 5);
     height: calc(var(--spacing) * 5);
+  }
+  .size-5\.5 {
+    width: calc(var(--spacing) * 5.5);
+    height: calc(var(--spacing) * 5.5);
   }
   .size-8 {
     width: calc(var(--spacing) * 8);
@@ -426,6 +449,24 @@
   }
   .h-10 {
     height: calc(var(--spacing) * 10);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-21 {
+    height: calc(var(--spacing) * 21);
+  }
+  .h-21\.5 {
+    height: calc(var(--spacing) * 21.5);
+  }
+  .h-26 {
+    height: calc(var(--spacing) * 26);
+  }
+  .h-37 {
+    height: calc(var(--spacing) * 37);
+  }
+  .h-37\.5 {
+    height: calc(var(--spacing) * 37.5);
   }
   .h-85 {
     height: calc(var(--spacing) * 85);
@@ -496,8 +537,26 @@
   .w-12 {
     width: calc(var(--spacing) * 12);
   }
+  .w-19 {
+    width: calc(var(--spacing) * 19);
+  }
+  .w-19\.5 {
+    width: calc(var(--spacing) * 19.5);
+  }
+  .w-21 {
+    width: calc(var(--spacing) * 21);
+  }
+  .w-21\.5 {
+    width: calc(var(--spacing) * 21.5);
+  }
   .w-28 {
     width: calc(var(--spacing) * 28);
+  }
+  .w-37 {
+    width: calc(var(--spacing) * 37);
+  }
+  .w-37\.5 {
+    width: calc(var(--spacing) * 37.5);
   }
   .w-\[78px\] {
     width: 78px;
@@ -786,6 +845,12 @@
   }
   .bg-primary {
     background-color: var(--color-primary);
+  }
+  .bg-primary\/6 {
+    background-color: color-mix(in srgb, #C5E85A 6%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-primary) 6%, transparent);
+    }
   }
   .bg-primary\/60 {
     background-color: color-mix(in srgb, #C5E85A 60%, transparent);
@@ -1178,6 +1243,9 @@
     }
     .sm\:h-\[460px\] {
       height: 460px;
+    }
+    .sm\:w-23\.5 {
+      width: calc(var(--spacing) * 23.5);
     }
     .sm\:w-\[94px\] {
       width: 94px;
