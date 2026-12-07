@@ -1,18 +1,249 @@
+/* ==========================================================================
+   WEATHER OS — Design System
+   Tailwind CSS v4 · dark-mode only · zero JavaScript
+   --------------------------------------------------------------------------
+   Build:  npx @tailwindcss/cli -i style.css -o build.css
+   ========================================================================== */
+
 @import "tailwindcss";
 
-
+/* --------------------------------------------------------------------------
+   Design tokens
+   -------------------------------------------------------------------------- */
 @theme {
+    /* Core brand palette */
     --color-primary: #C5E85A;
     --color-primary-hover: #B2D447;
     --color-accent: #541F32;
     --color-background: #101312;
     --color-surface: #252B27;
     --color-surface-hover: #303832;
-
     --color-text: #D9DED5;
     --color-text-secondary: #929B91;
-    
     --color-text-black: #000000;
     --color-text-white: #ffffff;
     --color-border: #3A423B;
+
+    /* Typography */
+    --font-sans: "Inter", "DM Sans", ui-sans-serif, system-ui, -apple-system,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono",
+        Menlo, Consolas, monospace;
+
+    /* Motion tokens (utilities: animate-pulse-ring / animate-pulse-alert /
+       animate-pulse-soft) */
+    --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-pulse-alert: pulse-ring 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+    @keyframes pulse-ring {
+        0%   { transform: scale(0.85); opacity: 0.55; }
+        70%  { transform: scale(2.7);  opacity: 0; }
+        100% { transform: scale(2.7);  opacity: 0; }
+    }
+
+    @keyframes pulse-soft {
+        0%, 100% { opacity: 1; }
+        50%      { opacity: 0.35; }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+        background: var(--color-primary);
+        color: var(--color-text-black);
+    }
+
+    /* Icon primitives — every inline SVG uses class="icon ..." */
+    .icon {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+    }
+
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-decoration {
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Reusable component classes
+   -------------------------------------------------------------------------- */
+@layer components {
+    /* Square icon button (nav, map controls) */
+    .icon-btn {
+        @apply inline-flex items-center justify-center gap-1.5 rounded-lg p-2
+            text-text-secondary transition-colors duration-200
+            hover:bg-surface-hover hover:text-text
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50;
+    }
+
+    /* Small monospace metadata chip */
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-md border border-border/80
+            bg-background/60 px-2 py-1 font-mono text-[10px] font-medium
+            tracking-[0.08em] text-text-secondary;
+    }
+
+    /* Standard panel / card */
+    .card {
+        @apply rounded-2xl border border-border/70 bg-surface
+            shadow-[inset_0_1px_0_rgba(255,255,255,0.03)];
+    }
+
+    .section-title {
+        @apply text-[15px] font-semibold tracking-tight text-text;
+    }
+
+    .metric-label {
+        @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-text-secondary;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   World map visualization (static layer, replaced by Leaflet at integration)
+   -------------------------------------------------------------------------- */
+.map-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.map-svg text {
+    font-family: var(--font-mono);
+}
+
+.map-vignette {
+    background: radial-gradient(
+        115% 95% at 50% 42%,
+        transparent 52%,
+        rgba(7, 9, 8, 0.55) 100%
+    );
+}
+
+.land-dots {
+    animation: dots-in 1.4s ease 0.1s both;
+}
+
+@keyframes dots-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* SVG markers */
+.marker {
+    cursor: pointer;
+}
+
+.pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+@media (max-width: 640px) {
+    /* De-clutter the map on small screens */
+    .marker--secondary .marker-chip,
+    .map-svg .connection-arcs {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Loading skeletons
+   -------------------------------------------------------------------------- */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-surface-hover) 72%, transparent);
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(217, 222, 213, 0.08),
+        transparent
+    );
+    animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    to { transform: translateX(100%); }
+}
+
+/* --------------------------------------------------------------------------
+   Micro-chart animations (bars, gauges — pathLength="100" based)
+   -------------------------------------------------------------------------- */
+.bar-grow {
+    transform-origin: bottom;
+    animation: bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bar-grow {
+    from { transform: scaleY(0); }
+}
+
+.draw-chart {
+    animation: draw-chart 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}
+
+@keyframes draw-chart {
+    from { stroke-dasharray: 0 100; }
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal scroller (hourly forecast on small screens)
+   -------------------------------------------------------------------------- */
+.scroll-x {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+.scroll-x::-webkit-scrollbar {
+    height: 6px;
+}
+
+.scroll-x::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-x::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 9999px;
+}
+
+.scroll-x::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-secondary);
 }
