@@ -46,9 +46,48 @@ let targetLat = ""
 let targetLong = ""
 const skeletonHolders = document.querySelectorAll(".skeleton")
 
+function clearWeatherValues() {
+    selectTime.innerText = ""
+    selectName.innerText = ""
+    selectLat.innerText = ""
+    selectLong.innerText = ""
+    selectElevation.innerText = ""
+
+    selectTemperature.innerText = ""
+    selectHigh.innerText = ""
+    selectLow.innerText = ""
+    selectFell.innerText = ""
+
+    selectHumidity.innerText = ""
+    selectDew.innerText = ""
+    selectWindSpeed.innerText = ""
+    selectWindDirection.innerText = ""
+    selectNWGust.innerText = ""
+
+    selectUVIndex.innerText = ""
+    selectUVDescription.innerText = ""
+    selectVis.innerText = ""
+    selectVisDescription.innerText = ""
+
+    selectPrecipitation.innerText = ""
+    selectPrssure.innerText = ""
+    selectPrecipitationChance.innerText = ""
+
+    selectWeatherDescription.innerText = ""
+
+    selectNameHourly.innerText = ""
+    selectNameDaily.innerText = ""
+
+    hourlyForecastList.innerHTML = ""
+    dailyForecastList.innerHTML = ""
+}
+
 map.on("click", function (event) {
     targetLat = event.latlng.lat
     targetLong = event.latlng.lng
+
+    clearWeatherValues()
+
     skeletonHolders.forEach((val) => {
         if (!val.classList.contains("skeleton")) {
             val.classList.add("skeleton")
@@ -65,6 +104,8 @@ map.on("click", function (event) {
         })
     })
 })
+
+
 
 // ------- DATA GATHERING ------- //
 let temperature
