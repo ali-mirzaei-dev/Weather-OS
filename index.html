@@ -166,7 +166,7 @@
                             <circle cx="12" cy="12" r="10" />
                             <path d="M12 6v6l4 2" />
                         </svg>
-                        LOCAL 
+                        LOCAL
                         <span id="selectTime"></span>
                     </span>
                 </div>
@@ -290,8 +290,8 @@
                             </svg>
                             <span class="metric-label">Visibility</span>
                         </p>
-                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums">10 km</p>
-                        <p class="mt-0.5 text-[11px] text-text-secondary">Clear air</p>
+                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectVis"></span> m</p>
+                        <p id="selectVisDescription" class="mt-0.5 text-[11px] text-text-secondary"></p>
                     </div>
 
                     <div class="bg-surface px-4 py-3" data-metric="pressure">
@@ -302,7 +302,7 @@
                             </svg>
                             <span class="metric-label">Pressure</span>
                         </p>
-                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums">1014 hPa</p>
+                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectPrssure"></span> hPa</p>
                         <p class="mt-0.5 text-[11px] text-text-secondary">Steady</p>
                     </div>
 
@@ -315,8 +315,8 @@
                             </svg>
                             <span class="metric-label">Precipitation</span>
                         </p>
-                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums">3.2 mm</p>
-                        <p class="mt-0.5 text-[11px] text-text-secondary">20% next hour</p>
+                        <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectPrecipitation"></span> mm</p>
+                        <p class="mt-0.5 text-[11px] text-text-secondary"><span id="selectPrecipitationChance"></span>% next hour</p>
                     </div>
                 </div>
 
@@ -349,9 +349,8 @@
             </aside>
         </section>
 
-        <!-- ==================================================================
-             E · HOURLY FORECAST (horizontally scrollable on small screens)
-             ================================================================== -->
+        <!--==================#3 HOURLY FORECAST ==================-->
+        <!--==================================================-->
         <section class="card overflow-hidden" data-forecast="hourly">
             <header class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                 <h2 class="section-title">Hourly Forecast</h2>
@@ -508,9 +507,8 @@
             </div>
         </section>
 
-        <!-- ==================================================================
-             F · 7-DAY FORECAST (compact table rows with temperature ranges)
-             ================================================================== -->
+        <!--==================#4 SEVEN DAY FORECAST ==================-->
+        <!--==================================================-->
         <section class="card overflow-hidden" data-forecast="daily">
             <header class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                 <h2 class="section-title">7-Day Forecast</h2>
@@ -702,9 +700,8 @@
             </ol>
         </section>
 
-        <!-- ==================================================================
-             G · WEATHER INSIGHTS (CSS / SVG data visualizations)
-             ================================================================== -->
+        <!--==================#5 WEATHER INSIGHTS ==================-->
+        <!--==================================================-->
         <section class="space-y-4">
             <div class="flex items-center justify-between px-1">
                 <h2 class="section-title">Weather Insights</h2>

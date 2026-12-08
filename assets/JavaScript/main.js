@@ -86,6 +86,7 @@ let dailyWeatherCodes
 let dailyMaxTemperatures
 let dailyMinTemperatures
 let dailyUVIndexes
+let hourlyVis
 let dailySunrises
 let dailySunsets
 let dailyPrecipitation
@@ -140,6 +141,7 @@ latitude=${targetLat}
     dailyMaxTemperatures = data.daily.temperature_2m_max
     dailyMinTemperatures = data.daily.temperature_2m_min
     dailyUVIndexes = data.daily.uv_index_max
+    hourlyVis = data.hourly.visibility
     dailySunrises = data.daily.sunrise
     dailySunsets = data.daily.sunset
     dailyPrecipitation = data.daily.precipitation_sum
@@ -175,6 +177,16 @@ function getUVDescription(uvIndex) {
     return "Extreme"
 }
 
+function getVisibilityDescription(visibility) {
+    let visibilityKm = visibility
+
+    if (visibilityKm >= 1000) return "Excellent"
+    if (visibilityKm >= 500) return "Good"
+    if (visibilityKm >= 200) return "Moderate"
+    if (visibilityKm >= 100) return "Poor"
+    return "Very Poor"
+}
+
 
 // ------- RENDERING THE VALUES IN HTML ------- //
 const selectTime = document.getElementById("selectTime")
@@ -192,6 +204,11 @@ const selectWindSpeed = document.getElementById("selectWindSpeed")
 const selectNWGust = document.getElementById("selectNWGust")
 const selectUVIndex = document.getElementById("selectUVIndex")
 const selectUVDescription = document.getElementById("selectUVDescription")
+const selectVis = document.getElementById("selectVis")
+const selectVisDescription = document.getElementById("selectVisDescription")
+const selectPrecipitation = document.getElementById("selectPrecipitation")
+const selectPrssure = document.getElementById("selectPrssure")
+const selectPrecipitationChance = document.getElementById("selectPrecipitationChance")
 // const  = document.getElementById("")
 // const  = document.getElementById("")
 // const  = document.getElementById("")
@@ -203,12 +220,7 @@ const selectUVDescription = document.getElementById("selectUVDescription")
 // const  = document.getElementById("")
 // const  = document.getElementById("")
 // const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
+// const  = document.getElementById("") 
 
 function renderValue() {
     selectTime.innerText = timeLive
@@ -226,11 +238,11 @@ function renderValue() {
     selectNWGust.innerText = windGusts
     selectUVIndex.innerText = dailyUVIndexes[0]
     selectUVDescription.innerText = getUVDescription(dailyUVIndexes[0])
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
+    selectVis.innerText = hourlyVis[0]
+    selectVisDescription.innerText = getVisibilityDescription(hourlyVis[0])
+    selectPrecipitation.innerText = dailyPrecipitation[0]
+    selectPrssure.innerText = pressure
+    selectPrecipitationChance.innerText = dailyPrecipitationProbability[0]
     // .innerText = 
     // .innerText = 
     // .innerText = 
