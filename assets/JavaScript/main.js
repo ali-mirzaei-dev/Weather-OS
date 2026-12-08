@@ -86,7 +86,9 @@ map.on("click", function (event) {
     targetLat = event.latlng.lat
     targetLong = event.latlng.lng
 
+    sendToast()
     clearWeatherValues()
+
 
     skeletonHolders.forEach((val) => {
         if (!val.classList.contains("skeleton")) {
@@ -102,6 +104,7 @@ map.on("click", function (event) {
         skeletonHolders.forEach((val) => {
             val.classList.remove("skeleton")
         })
+        toastMessage.remove()
     })
 })
 
@@ -365,7 +368,6 @@ const selectFell = document.getElementById("selectFell")
 const selectHumidity = document.getElementById("selectHumidity")
 const selectDew = document.getElementById("selectDew")
 const selectWindSpeed = document.getElementById("selectWindSpeed")
-// const selectNWGust = document.getElementById("selectNWGust")
 const selectUVIndex = document.getElementById("selectUVIndex")
 const selectUVDescription = document.getElementById("selectUVDescription")
 const selectVis = document.getElementById("selectVis")
@@ -505,5 +507,79 @@ function renderValue() {
         dailyForecastList.append(_li2)
     }
 
-    // ------- 
+
+}
+
+// ------- TOAST ------- //
+let toastMessage
+
+// ------- TOAST ------- //
+function sendToast(message = "Updating weather...") {
+
+    toastMessage = document.createElement("div")
+
+    toastMessage.className = `
+        absolute inset-0 z-[1000]
+        flex items-center justify-center
+        rounded-2xl
+        bg-background/35 backdrop-blur-[5px]
+        opacity-0 transition-opacity duration-300
+    `
+
+    toastMessage.innerHTML = `
+        <div class="
+            flex flex-col items-center gap-4
+            rounded-2xl border border-border
+            bg-surface/95 px-10 py-8
+            shadow-2xl
+        ">
+            <div class="relative flex size-14 items-center justify-center">
+
+                <div class="
+                    absolute inset-0 rounded-full
+                    border-[3px] border-border
+                "></div>
+
+                <div class="
+                    absolute inset-0 rounded-full
+                    border-[3px] border-transparent
+                    border-t-primary
+                    animate-spin
+                "></div>
+
+                <svg class="size-6 text-primary" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round">
+                    <path d="M12 3v2"/>
+                    <path d="M12 19v2"/>
+                    <path d="m4.93 4.93 1.42 1.42"/>
+                    <path d="m17.65 17.65 1.42 1.42"/>
+                    <path d="M3 12h2"/>
+                    <path d="M19 12h2"/>
+                    <path d="m4.93 19.07 1.42-1.42"/>
+                    <path d="m17.65 6.35 1.42-1.42"/>
+                </svg>
+            </div>
+
+            <div class="text-center">
+                <p class="text-base font-semibold text-text">
+                    ${message}
+                </p>
+
+                <p class="mt-1 text-xs text-text-secondary">
+                    Fetching the latest conditions
+                </p>
+            </div>
+        </div>
+    `
+
+    // Make the overlay cover the map
+    document.getElementById("map").append(toastMessage)
+
+    requestAnimationFrame(() => {
+        toastMessage.classList.remove("opacity-0")
+        toastMessage.classList.add("opacity-100")
+    })
+
+    return toastMessage
 }
