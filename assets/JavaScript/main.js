@@ -292,11 +292,13 @@ const selectPrecipitationChance = document.getElementById("selectPrecipitationCh
 const selectNameHourly = document.getElementById("selectNameHourly")
 const selectNameDaily = document.getElementById("selectNameDaily")
 const hourlyForecastList = document.getElementById("hourlyForecastList")
+const dailyForecastList = document.getElementById("dailyForecastList")
 // const  = document.getElementById("")
 
 // ------- RENDERING THE VALUES ------- //
 function renderValue() {
     hourlyForecastList.innerHTML = ""
+    dailyForecastList.innerHTML = ""
 
     // ------- RENDERING THE STATIC VALUES
     selectTime.innerText = timeLive
@@ -359,9 +361,57 @@ function renderValue() {
           </span>`
 
         hourlyForecastList.append(_li)
-
-        // ------- DAILY GENERATOR
-        
     }
+
+
+    // ------- 7-DAY FORECAST GENERATOR
+    let weekMin = Math.min(...dailyMinTemperatures)
+    let weekMax = Math.max(...dailyMaxTemperatures)
+    let weekRange = weekMax - weekMin || 1
+
+    for (let i = 0; i < 7; i++) {
+
+        let _li2 = document.createElement("li")
+        _li2.className = "flex items-center gap-3 border-b border-border/40 px-3 py-3 last:border-b-0"
+
+        let forecastDay = i === 0
+            ? "Today"
+            : new Date(forecastDays[i] + "T00:00:00").toLocaleDateString("en-US", {
+                weekday: "short"
+            })
+
+        let forecastCode = dailyWeatherCodes[i]
+        let forecastIcon = getWeatherIcon(forecastCode)
+        let forecastMin = Math.round(dailyMinTemperatures[i])
+        let forecastMax = Math.round(dailyMaxTemperatures[i])
+        let forecastAvg = (forecastMin + forecastMax) / 2
+        let avgPosition = ((forecastAvg - weekMin) / weekRange) * 100
+        let forecastPrecip = dailyPrecipitationProbability[i]
+
+        let barLeft = ((forecastMin - weekMin) / weekRange) * 100
+        let barWidth = ((forecastMax - forecastMin) / weekRange) * 100
+
+        _li2.innerHTML = `
+        
+        <span class="w-12 shrink-0 text-sm font-semibold">${forecastDay}</span>
+
+        <div class="flex w-9 shrink-0 justify-center">${createWeatherIcon(forecastIcon)}</div>
+
+        <span class="w-10 shrink-0 text-xs text-text-secondary">${forecastPrecip}%</span>
+
+        <div class="relative h-1.5 flex-1 rounded-full bg-surface-hover">
+
+        <div class="absolute top-0 h-full rounded-full bg-primary" style="left: ${barLeft}%; width: ${barWidth}%"></div>
+
+            <span class="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-primary" style="left: ${avgPosition}%"></span>
+        </div>
+
+        <span class="w-8 text-right text-sm font-semibold tabular-nums">${forecastMax}°</span>
+
+        <span class="w-8 text-right text-sm text-text-secondary tabular-nums">${forecastMin}°</span>`
+
+        dailyForecastList.append(_li2)
+    }
+
 
 }

@@ -367,13 +367,14 @@
 
         <!--==================#4 SEVEN DAY FORECAST ==================-->
         <!--==================================================-->
+
         <section class="card overflow-hidden" data-forecast="daily">
             <header class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                 <h2 class="section-title">7-Day Forecast</h2>
                 <p class="chip"><span id="selectNameDaily"></span> · °C</p>
             </header>
 
-            <ol class="px-2 py-1.5 sm:px-3" role="list">
+            <!-- <ol class="px-2 py-1.5 sm:px-3" role="list">
                 <li class="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-surface-hover/60 sm:px-3"
                     data-day="today">
                     <span class="w-12 shrink-0 text-[13px] font-semibold">Today</span>
@@ -555,8 +556,12 @@
                         <span class="text-text-secondary">11°</span><span class="font-semibold">21°</span>
                     </span>
                 </li>
+            </ol> -->
+
+            <ol id="dailyForecastList" class="px-2 py-1.5 sm:px-3" role="list">
             </ol>
         </section>
+
 
         <!--==================#5 WEATHER INSIGHTS ==================-->
         <!--==================================================-->
