@@ -44,15 +44,26 @@ async function getAPI(url) {
 // ------- SELECTING A LOCATION BY CLICKING ON THE MAP ------- //
 let targetLat = ""
 let targetLong = ""
+const skeletonHolders = document.querySelectorAll(".skeleton")
 
 map.on("click", function (event) {
     targetLat = event.latlng.lat
     targetLong = event.latlng.lng
+    skeletonHolders.forEach((val) => {
+        if (!val.classList.contains("skeleton")) {
+            val.classList.add("skeleton")
+        }
+    })
 
     Promise.all([
         openMeteo(),
         photon()
-    ]).then(() => renderValue())
+    ]).then(() => {
+        renderValue()
+        skeletonHolders.forEach((val) => {
+            val.classList.remove("skeleton")
+        })
+    })
 })
 
 // ------- DATA GATHERING ------- //
@@ -267,6 +278,38 @@ function createWeatherIcon(icon) {
     `
 }
 
+// ------- WRITING THE CUSTOM DESCRIPTION FOR WEATHER CODES ------- //
+function getWeatherDescription(code) {
+    if (code === 0) return "Clear sky"
+    if (code === 1) return "Mainly clear"
+    if (code === 2) return "Partly cloudy"
+    if (code === 3) return "Overcast"
+    if (code === 45 || code === 48) return "Foggy"
+    if (code >= 51 && code <= 55) return "Drizzle"
+    if (code >= 56 && code <= 57) return "Freezing drizzle"
+    if (code >= 61 && code <= 65) return "Rain"
+    if (code >= 66 && code <= 67) return "Freezing rain"
+    if (code >= 71 && code <= 75) return "Snowfall"
+    if (code === 77) return "Snow grains"
+    if (code >= 80 && code <= 82) return "Rain showers"
+    if (code >= 85 && code <= 86) return "Snow showers"
+    if (code === 95) return "Thunderstorm"
+    if (code === 96 || code === 99) return "Thunderstorm with hail"
+
+    return "Unknown conditions"
+}
+
+// ------- WEATHER DIRECTION FINDER ------- //
+function getWindDirection(degrees) {
+    const directions = [
+        "N", "NNE", "NE", "ENE",
+        "E", "ESE", "SE", "SSE",
+        "S", "SSW", "SW", "WSW",
+        "W", "WNW", "NW", "NNW"
+    ]
+
+    return directions[Math.round(degrees / 22.5) % 16]
+}
 
 // ------- RENDERING THE VALUES IN HTML ------- //
 const selectTime = document.getElementById("selectTime")
@@ -281,7 +324,7 @@ const selectFell = document.getElementById("selectFell")
 const selectHumidity = document.getElementById("selectHumidity")
 const selectDew = document.getElementById("selectDew")
 const selectWindSpeed = document.getElementById("selectWindSpeed")
-const selectNWGust = document.getElementById("selectNWGust")
+// const selectNWGust = document.getElementById("selectNWGust")
 const selectUVIndex = document.getElementById("selectUVIndex")
 const selectUVDescription = document.getElementById("selectUVDescription")
 const selectVis = document.getElementById("selectVis")
@@ -293,6 +336,12 @@ const selectNameHourly = document.getElementById("selectNameHourly")
 const selectNameDaily = document.getElementById("selectNameDaily")
 const hourlyForecastList = document.getElementById("hourlyForecastList")
 const dailyForecastList = document.getElementById("dailyForecastList")
+const selectWeatherDescription = document.getElementById("selectWeatherDescription")
+const selectWindDirection = document.getElementById("selectWindDirection")
+let selectWeatherIcon = document.getElementById("selectWeatherIcon")
+selectWeatherIcon.outerHTML = createWeatherIcon(getWeatherIcon(weatherCode))
+selectWindDirection.innerText = getWindDirection(windDirection)
+
 // const  = document.getElementById("")
 
 // ------- RENDERING THE VALUES ------- //
@@ -323,9 +372,12 @@ function renderValue() {
     selectPrecipitationChance.innerText = dailyPrecipitationProbability[0]
     selectNameHourly.innerText = cityName
     selectNameDaily.innerText = cityName
+    selectWeatherDescription.innerText = getWeatherDescription(weatherCode)
+    selectWindDirection.innerText = getWindDirection(windDirection)
+
     // .innerText = 
 
-    // ------- RENDERING THE DYNAMIC VALUES
+    // ------- HOURLY GENERATOR
     for (let i = currentTimeIndex; i < currentTimeIndex + 12; i++) {
 
         let _li = document.createElement("li")
@@ -336,7 +388,6 @@ function renderValue() {
         let forecastCode = hourlyWeatherCodes[i]
         let forecastIcon = getWeatherIcon(forecastCode)
 
-        // ------- HOURLY GENERATOR  
         _li.innerHTML = `
           ${i === currentTimeIndex ? `
               <span class="absolute inset-x-0 top-0 h-0.5 bg-primary"></span>
@@ -392,7 +443,7 @@ function renderValue() {
         let barWidth = ((forecastMax - forecastMin) / weekRange) * 100
 
         _li2.innerHTML = `
-        
+
         <span class="w-12 shrink-0 text-sm font-semibold">${forecastDay}</span>
 
         <div class="flex w-9 shrink-0 justify-center">${createWeatherIcon(forecastIcon)}</div>
@@ -413,5 +464,5 @@ function renderValue() {
         dailyForecastList.append(_li2)
     }
 
-
+    // ------- 
 }
