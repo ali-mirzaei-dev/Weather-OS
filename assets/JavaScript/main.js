@@ -62,6 +62,7 @@ let weatherCode
 let isDay
 let weatherDescription
 let timeLive
+let currentTimeIndex
 let cityName
 
 let humidity
@@ -101,16 +102,16 @@ let elevation
 // ------- CONNECTING TO OPENMETEO API ------- //
 async function openMeteo() {
     let tempAPI = await getAPI(`https://api.open-meteo.com/v1/forecast?
-latitude=${targetLat}
-&longitude=${targetLong}
-&current=temperature_2m,apparent_temperature,dew_point_2m,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation,cloud_cover,is_day
-&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index,visibility
-&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset,precipitation_sum,precipitation_probability_max,wind_speed_10m_max
-&forecast_days=7
-&timezone=auto
-&temperature_unit=celsius
-&wind_speed_unit=kmh
-&precipitation_unit=mm`.replace(/\s/g, ''))
+    latitude=${targetLat}
+    &longitude=${targetLong}
+    &current=temperature_2m,apparent_temperature,dew_point_2m,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation,cloud_cover,is_day
+    &hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index,visibility
+    &daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset,precipitation_sum,precipitation_probability_max,wind_speed_10m_max
+    &forecast_days=7
+    &timezone=auto
+    &temperature_unit=celsius
+    &wind_speed_unit=kmh
+    &precipitation_unit=mm`.replace(/\s/g, ''))
 
     temperature = data.current.temperature_2m
     feelsLike = data.current.apparent_temperature
@@ -129,6 +130,9 @@ latitude=${targetLat}
     dewPoint = data.current.dew_point_2m
 
     hourlyTimes = data.hourly.time
+
+    currentTimeIndex = hourlyTimes.findIndex(val => val.split("T")[1].slice(0, 2) === timeLive.slice(0, 2))
+
     hourlyTemperatures = data.hourly.temperature_2m
     hourlyFeelsLike = data.hourly.apparent_temperature
     hourlyWeatherCodes = data.hourly.weather_code
@@ -152,10 +156,6 @@ latitude=${targetLat}
     longitude = data.longitude
     timezone = data.timezone
     elevation = data.elevation
-
-    renderValue()
-
-
 }
 
 async function photon() {
@@ -166,9 +166,9 @@ async function photon() {
         tempApi?.features?.[0]?.properties?.name ||
         tempApi?.features?.[0]?.properties?.county ||
         "Unknown Location"
-    renderValue()
 }
 
+// ------- WRITING THE CUSTOM DESCRIPTION FOR UV INDEX ------- //
 function getUVDescription(uvIndex) {
     if (uvIndex <= 2) return "Low"
     if (uvIndex <= 5) return "Moderate"
@@ -177,6 +177,7 @@ function getUVDescription(uvIndex) {
     return "Extreme"
 }
 
+// ------- WRITING THE CUSTOM DESCRIPTION FOR VISIBILITY ------- //
 function getVisibilityDescription(visibility) {
     let visibilityKm = visibility
 
@@ -185,6 +186,85 @@ function getVisibilityDescription(visibility) {
     if (visibilityKm >= 200) return "Moderate"
     if (visibilityKm >= 100) return "Poor"
     return "Very Poor"
+}
+
+// ------- CONVERTING WEATHER CODES TO ICONS ------- //
+function getWeatherIcon(code) {
+    if (code === 0) return "sun"
+    if (code <= 2) return "cloud-sun"
+    if (code === 3) return "cloud"
+    if (code === 45 || code === 48) return "cloud-fog"
+    if (code >= 51 && code <= 55) return "cloud-drizzle"
+    if (code >= 56 && code <= 67) return "cloud-rain"
+    if (code >= 71 && code <= 77) return "cloud-snow"
+    if (code >= 80 && code <= 82) return "cloud-rain"
+    if (code >= 85 && code <= 86) return "cloud-snow"
+    if (code >= 95) return "cloud-lightning"
+
+    return "cloud"
+}
+
+// ------- SVG GENERATOR FOR ICONS ------- //
+function createWeatherIcon(icon) {
+    let icons = {
+        sun: `
+            <path d="M12 2v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="M20 12h2" />
+            <path d="m19.07 4.93-1.41 1.41" />
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 20v2" />
+            <path d="m4.93 19.07 1.41-1.41" />
+            <path d="M2 12h2" />
+            <path d="m19.07 19.07-1.41-1.41" />
+        `,
+        "cloud-sun": `
+            <path d="M12 2v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="M20 12h2" />
+            <path d="m19.07 4.93-1.41 1.41" />
+            <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+            <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" />
+        `,
+        cloud: `
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+        `,
+        "cloud-fog": `
+            <path d="M17.5 15H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            <path d="M3 19h18" />
+            <path d="M5 22h14" />
+        `,
+        "cloud-drizzle": `
+            <path d="M17.5 15H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            <path d="M8 19v2" />
+            <path d="M12 19v2" />
+            <path d="M16 19v2" />
+        `,
+        "cloud-rain": `
+            <path d="M17.5 15H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            <path d="M8 18v4" />
+            <path d="M16 18v4" />
+            <path d="M12 20v2" />
+        `,
+        "cloud-snow": `
+            <path d="M17.5 15H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            <path d="m8 19 1 1-1 1" />
+            <path d="m16 19-1 1 1 1" />
+            <path d="M12 18v4" />
+        `,
+        "cloud-lightning": `
+            <path d="M17.5 15H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            <path d="m13 17-3 5h4l-2 4" />
+        `
+    }
+
+    return `
+        <svg class="icon relative size-5 text-text" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round">
+            ${icons[icon] || icons.cloud}
+        </svg>
+    `
 }
 
 
@@ -209,20 +289,16 @@ const selectVisDescription = document.getElementById("selectVisDescription")
 const selectPrecipitation = document.getElementById("selectPrecipitation")
 const selectPrssure = document.getElementById("selectPrssure")
 const selectPrecipitationChance = document.getElementById("selectPrecipitationChance")
+const selectNameHourly = document.getElementById("selectNameHourly")
+const selectNameDaily = document.getElementById("selectNameDaily")
+const hourlyForecastList = document.getElementById("hourlyForecastList")
 // const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("")
-// const  = document.getElementById("") 
 
+// ------- RENDERING THE VALUES ------- //
 function renderValue() {
+    hourlyForecastList.innerHTML = ""
+
+    // ------- RENDERING THE STATIC VALUES
     selectTime.innerText = timeLive
     selectName.innerText = cityName
     selectLat.innerText = targetLat.toFixed(2)
@@ -243,14 +319,49 @@ function renderValue() {
     selectPrecipitation.innerText = dailyPrecipitation[0]
     selectPrssure.innerText = pressure
     selectPrecipitationChance.innerText = dailyPrecipitationProbability[0]
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
-    // .innerText = 
+    selectNameHourly.innerText = cityName
+    selectNameDaily.innerText = cityName
     // .innerText = 
 
+    // ------- RENDERING THE DYNAMIC VALUES
+    for (let i = currentTimeIndex; i < currentTimeIndex + 12; i++) {
+
+        let _li = document.createElement("li")
+        _li.className = `relative flex w-19.5 flex-none flex-col items-center gap-1.5 border-r border-border/40 px-2 py-4 last:border-r-0 sm:w-23.5 ${i === currentTimeIndex ? "bg-primary/6" : ""}`
+        let forecastTime = hourlyTimes[i].split("T")[1]
+        let forecastTemp = Math.round(hourlyTemperatures[i])
+        let forecastPrecip = hourlyPrecipitationProbability[i]
+        let forecastCode = hourlyWeatherCodes[i]
+        let forecastIcon = getWeatherIcon(forecastCode)
+
+        // ------- HOURLY GENERATOR  
+        _li.innerHTML = `
+          ${i === currentTimeIndex ? `
+              <span class="absolute inset-x-0 top-0 h-0.5 bg-primary"></span>
+              <span class="absolute inset-0 bg-primary/6"></span>
+          ` : ""}
+
+          <span class="relative font-mono text-[10px] ${i === currentTimeIndex ? "font-semibold text-primary" : "font-medium text-text-secondary"} tracking-[0.14em]">
+              ${i === currentTimeIndex ? "NOW" : forecastTime}
+          </span>
+
+          ${createWeatherIcon(forecastIcon)}
+
+          <span class="relative text-[15px] font-semibold tabular-nums">
+              ${forecastTemp}°
+          </span>
+
+          <span class="relative flex items-center gap-0.5 text-[10px] text-text-secondary">
+              <svg class="icon size-2.5" viewBox="0 0 24 24">
+                  <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" />
+              </svg>
+              ${forecastPrecip}%
+          </span>`
+
+        hourlyForecastList.append(_li)
+
+        // ------- DAILY GENERATOR
+        
+    }
 
 }
