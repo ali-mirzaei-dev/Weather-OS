@@ -97,115 +97,74 @@
                     <span>GLOBAL OVERVIEW · LIVE</span>
                 </div>
 
+                <!--=======#2-1-4 CONTROL PANEL =======-->
+                <div class="absolute right-3 top-3 z-10 flex flex-col gap-1 rounded-xl border border-border/80 bg-background/85 p-1.5 backdrop-blur-sm">
 
-<!--=======#2-1-4 CONTROL PANEL =======-->
-<div class="absolute right-3 top-3 z-10 flex flex-col gap-1.5 rounded-2xl border-2 border-white/30 bg-[#101312] p-2 shadow-[0_8px_30px_rgba(0,0,0,0.7)]">
+                    <!-- zoom in -->
+                    <button id="selectZoomIn" type="button" class="icon-btn size-8">
+                        <svg class="icon size-3.5" viewBox="0 0 24 24">
+                            <path d="M5 12h14" />
+                            <path d="M12 5v14" />
+                        </svg>
+                    </button>
 
-    <!-- zoom in -->
-    <button id="seslectZoomIn" type="button" class="icon-btn size-8">
-        <svg class="icon size-3.5" viewBox="0 0 24 24">
-            <path d="M5 12h14" />
-            <path d="M12 5v14" />
-        </svg>
-    </button>
+                    <!-- zoom out -->
+                    <button id="selectZoomOut" type="button" class="icon-btn size-8">
+                        <svg class="icon size-3.5" viewBox="0 0 24 24">
+                            <path d="M5 12h14" />
+                        </svg>
+                    </button>
+                    <span class="mx-1.5 h-px bg-border/80"></span>
 
-    <!-- zoom out -->
-    <button id="seslectZoomOut" type="button" class="icon-btn size-8">
-        <svg class="icon size-3.5" viewBox="0 0 24 24">
-            <path d="M5 12h14" />
-        </svg>
-    </button>
+                    <!-- mode -->
+                    <div class="relative">
+                        <button id="switchMode" type="button" class="icon-btn size-8" aria-expanded="false">
+                            <svg class="icon size-3.5" viewBox="0 0 24 24">
+                                <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+                                <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                                <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+                            </svg>
+                        </button>
 
-    <span class="mx-1.5 h-px bg-white/20"></span>
+                        <!-- Map style popup -->
+                        <div id="mapStylePopup" class="absolute right-0 top-full z-1000 mt-2 hidden w-52 rounded-xl border border-border bg-surface p-2 shadow-2xl">
 
-    <!-- map style -->
-    <div class="relative">
+                            <p class="px-3 py-2 text-[10px] font-bold tracking-widest text-text-secondary">MAP STYLE</p>
 
-        <button
-            id="switchMode"
-            type="button"
-            class="icon-btn size-8"
-            aria-expanded="false"
-            aria-label="Change map style"
-        >
-            <svg class="icon size-3.5" viewBox="0 0 24 24">
-                <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-                <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-                <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
-            </svg>
-        </button>
+                            <button type="button" data-style="positron" class="activeStyle map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
+                                Light
+                                <span class="style-check ">✓</span>
+                            </button>
 
-        <!-- Map style popup -->
-        <div
-            id="mapStylePopup"
-            class="absolute right-0 top-full z-[1000] mt-3 hidden w-64 rounded-2xl border-2 border-white/20 bg-[#1C231F] p-3 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
-        >
+                            <button type="button" data-style="dark" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
+                                Dark
+                                <span class="style-check hidden">✓</span>
+                            </button>
 
-            <p class="px-3 pb-3 pt-2 text-[11px] font-bold tracking-[0.2em] text-text-secondary">
-                MAP APPEARANCE
-            </p>
+                            <button type="button" data-style="fiord" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
+                                Fiord
+                                <span class="style-check hidden">✓</span>
+                            </button>
 
-            <!-- Light -->
-            <button
-                type="button"
-                data-style="positron"
-                class="activeStyle map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 hover:bg-white/10"
-            >
-                <span>Light</span>
-                <span class="style-check">✓</span>
-            </button>
+                            <button type="button" data-style="bright" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
+                                Bright
+                                <span class="style-check hidden">✓</span>
+                            </button>
 
-            <!-- Dark -->
-            <button
-                type="button"
-                data-style="dark"
-                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
-            >
-                <span>Dark</span>
-                <span class="style-check hidden">✓</span>
-            </button>
+                            <button type="button" data-style="liberty" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
+                                Liberty
+                                <span class="style-check hidden">✓</span>
+                            </button>
 
-            <!-- Fiord -->
-            <button
-                type="button"
-                data-style="fiord"
-                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
-            >
-                <span>Fiord</span>
-                <span class="style-check hidden">✓</span>
-            </button>
-
-            <!-- Bright -->
-            <button
-                type="button"
-                data-style="bright"
-                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
-            >
-                <span>Bright</span>
-                <span class="style-check hidden">✓</span>
-            </button>
-
-            <!-- Liberty -->
-            <button
-                type="button"
-                data-style="liberty"
-                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
-            >
-                <span>Liberty</span>
-                <span class="style-check hidden">✓</span>
-            </button>
-
-        </div>
-    </div>
-</div>
-
-
+                        </div>
+                    </div>
+                </div>
 
             </div>
 
 
             <!--==================#2-2 HERO ==================-->
-            <aside class="card flex min-w-0 flex-col overflow-hidden" data-location="berlin" data-lat="52.52" data-lon="13.40" data-timezone="Europe/Berlin">
+            <aside class="card flex min-w-0 flex-col overflow-hidden" data-location="berlin" data-lat="52.52" data-lon="13.40">
 
                 <!--=======#2-2-1 PANEL HEADER =======-->
                 <div class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
@@ -373,32 +332,143 @@
                     </div>
                 </div>
 
-                <!-- Air quality (skeleton — populated once the API layer is live) -->
-                <div class="border-t border-border/60 px-5 py-4" data-metric="air-quality" data-state="loading">
-                    <div class="flex items-center justify-between">
-                        <p class="metric-label">Air quality</p>
-                        <span class="chip">SYNCING</span>
+
+                <!-- Weather Motion Scene -->
+                <div class="weather-scene-wrapper mt-auto border-t border-border/60 px-5 py-5">
+
+                    <div class="mb-4 flex items-center justify-between">
+                        <div>
+                            <p class="metric-label">WEATHER MOTION</p>
+                            <p id="sceneDescription" class="mt-1 text-xs text-text-secondary">
+                                Current conditions
+                            </p>
+                        </div>
+
+                        <span class="flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-primary">
+                            <span class="size-1.5 animate-pulse rounded-full bg-primary"></span>
+                            LIVE
+                        </span>
                     </div>
-                    <div class="mt-3 space-y-2">
-                        <div class="skeleton h-2.5 w-4/5"></div>
-                        <div class="skeleton h-2.5 w-3/5"></div>
+
+                    <div id="weatherScene" class="weather-scene relative overflow-hidden rounded-2xl border border-white/10">
+
+                        <svg class="weather-art" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img">
+
+                            <defs>
+                                <linearGradient id="sceneSky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop class="sky-top" offset="0%" stop-color="#263A3A" />
+                                    <stop class="sky-bottom" offset="100%" stop-color="#101D20" />
+                                </linearGradient>
+
+                                <linearGradient id="sunGradient" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#F4F5A0" />
+                                    <stop offset="100%" stop-color="#C5E85A" />
+                                </linearGradient>
+
+                                <linearGradient id="cloudGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#D9DED5" />
+                                    <stop offset="100%" stop-color="#929B91" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Sky -->
+                            <rect width="320" height="170" fill="url(#sceneSky)" />
+
+                            <!-- Background stars -->
+                            <g class="scene-stars" fill="#D9DED5">
+                                <circle cx="42" cy="30" r="1.2" />
+                                <circle cx="92" cy="52" r="1" />
+                                <circle cx="244" cy="27" r="1.3" />
+                                <circle cx="285" cy="62" r="1" />
+                                <circle cx="180" cy="20" r="1" />
+                            </g>
+
+                            <!-- Sun -->
+                            <g class="scene-sun">
+                                <circle class="sun-glow" cx="160" cy="72" r="34" fill="url(#sunGradient)" opacity=".25" />
+                                <g class="sun-rays" stroke="#F6D879" stroke-width="2" stroke-linecap="round">
+                                    <path d="M160 25V34 M160 110V119 M113 72H122 M198 72H207
+                 M127 39L134 46 M186 98L193 105 M127 105L134 98 M186 46L193 39" />
+                                </g>
+                                <circle cx="160" cy="72" r="19" fill="url(#sunGradient)" />
+                            </g>
+
+                            <!-- Moon -->
+                            <g class="scene-moon">
+                                <circle class="moon-glow" cx="160" cy="72" r="30" fill="#D9DED5" opacity=".12" />
+                                <path d="M169 48
+             C151 48 140 64 145 81
+             C150 98 169 104 183 93
+             C168 94 156 82 157 68
+             C158 58 162 52 169 48Z"
+                                    fill="#D9DED5" />
+                            </g>
+
+                            <!-- Main cloud -->
+                            <g class="scene-cloud">
+                                <path
+                                    d="M92 111
+                    C78 111 70 101 70 90
+                    C70 78 80 69 93 69
+                    C98 49 116 39 135 43
+                    C151 46 161 58 164 72
+                    C181 65 200 76 201 93
+                    C214 95 223 103 223 114
+                    C223 126 213 133 199 133
+                    H94
+                    C79 133 72 125 72 116
+                    C72 113 73 111 75 109Z"
+                                    fill="url(#cloudGradient)" />
+                            </g>
+
+                            <!-- Rain -->
+                            <g class="scene-rain" stroke="#8DD5E8" stroke-width="2.5" stroke-linecap="round">
+                                <path class="rain-drop drop-one" d="M105 143l-5 12" />
+                                <path class="rain-drop drop-two" d="M140 143l-5 12" />
+                                <path class="rain-drop drop-three" d="M175 143l-5 12" />
+                                <path class="rain-drop drop-four" d="M210 143l-5 12" />
+                                <path class="rain-drop drop-five" d="M122 125l-5 12" />
+                                <path class="rain-drop drop-six" d="M190 125l-5 12" />
+                            </g>
+
+                            <!-- Snow -->
+                            <g class="scene-snow" fill="#D9F2F5">
+                                <circle class="snowflake snow-one" cx="105" cy="145" r="3" />
+                                <circle class="snowflake snow-two" cx="140" cy="140" r="2.5" />
+                                <circle class="snowflake snow-three" cx="175" cy="148" r="3" />
+                                <circle class="snowflake snow-four" cx="210" cy="140" r="2.5" />
+                                <circle class="snowflake snow-five" cx="125" cy="120" r="2" />
+                                <circle class="snowflake snow-six" cx="195" cy="120" r="2" />
+                            </g>
+
+                            <!-- Lightning -->
+                            <g class="scene-lightning">
+                                <path d="M168 113l-13 22h12l-5 20 24-29h-13l8-13z"
+                                    fill="#C5E85A"
+                                    stroke="#F4F5A0"
+                                    stroke-width="1"
+                                    stroke-linejoin="round" />
+                            </g>
+
+                            <!-- Fog -->
+                            <g class="scene-fog" fill="none" stroke="#D9DED5" stroke-width="5" stroke-linecap="round">
+                                <path class="fog-line fog-one" d="M65 112h190" />
+                                <path class="fog-line fog-two" d="M85 128h150" />
+                                <path class="fog-line fog-three" d="M55 144h210" />
+                            </g>
+
+                            <!-- Ground glow -->
+                            <ellipse cx="160" cy="166" rx="115" ry="12" fill="#C5E85A" opacity=".06" />
+
+                        </svg>
+
+                        <div class="absolute bottom-3 left-4 text-[10px] font-medium tracking-widest text-white/50">
+                            WEATHER OS
+                        </div>
+
                     </div>
                 </div>
 
-                <!-- Panel actions -->
-                <div class="mt-auto flex gap-3 border-t border-border/60 px-5 py-4">
-                    <button type="button"
-                        class="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-text-black transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
-                        <svg class="icon size-3.5" viewBox="0 0 24 24">
-                            <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
-                        </svg>
-                        Save location
-                    </button>
-                    <button type="button"
-                        class="inline-flex h-10 items-center justify-center rounded-lg border border-border px-4 text-sm font-medium text-text transition-colors hover:bg-surface-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
-                        Details
-                    </button>
-                </div>
             </aside>
         </section>
 
@@ -420,7 +490,6 @@
 
         <!--================#4 SEVEN DAY FORECAST ================-->
         <!--======================================================-->
-
         <section class="card overflow-hidden skeleton" data-forecast="daily">
             <div class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
                 <h2 class="section-title">7-Day Forecast</h2>
@@ -443,7 +512,7 @@
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
 
                 <!--==================#5-1 WIND COPMPASS INSIGHT ==================-->
-                <article class="card flex flex-col gap-4 p-5" data-insight="wind">
+                <article class="card flex flex-col gap-4 p-5 skeleton" data-insight="wind">
 
                     <!--=======#5-1-1 HEADER =======-->
                     <div class="flex items-center justify-between">
@@ -479,7 +548,7 @@
                 </article>
 
                 <!--==================#5-2 HUMIDITY INSIGHT ==================-->
-                <article class="card flex flex-col gap-4 p-5" data-insight="humidity">
+                <article class="card flex flex-col gap-4 p-5 skeleton" data-insight="humidity">
 
                     <!--=======#5-2-1 HEADER =======-->
                     <div class="flex items-center justify-between">
@@ -520,7 +589,7 @@
                 </article>
 
                 <!--==================#5-3 UV INDEX INSIGHT ==================-->
-                <article class="card flex flex-col gap-4 p-5" data-insight="uv">
+                <article class="card flex flex-col gap-4 p-5 skeleton" data-insight="uv">
 
                     <!--=======#5-3-1 HEADER =======-->
                     <div class="flex items-center justify-between">
@@ -562,7 +631,7 @@
                 </article>
 
                 <!--==================#5-4 DAYLIGHT ARC INSIGHT ==================-->
-                <article class="card flex flex-col gap-4 p-5" data-insight="daylight">
+                <article class="card flex flex-col gap-4 p-5 skeleton" data-insight="daylight">
 
                     <!--=======#5-4-1 HEADER =======-->
                     <div class="flex items-center justify-between">
@@ -603,7 +672,7 @@
                 </article>
 
                 <!--==================#5-5 PRECIPITATION BARS INSIGHT ==================-->
-                <article class="card flex flex-col gap-4 p-5" data-insight="precipitation">
+                <article class="card flex flex-col gap-4 p-5 skeleton" data-insight="precipitation">
 
                     <!--=======#5-5-1 HEADER =======-->
                     <div class="flex items-center justify-between">
@@ -637,7 +706,7 @@
                 </article>
 
                 <!--==================#5-6 PRESSURE INSIGHT ==================-->
-                <article class="card flex flex-col gap-4 p-5" data-insight="pressure">
+                <article class="card flex flex-col gap-4 p-5 skeleton" data-insight="pressure">
 
                     <!--=======#-- HEADER =======-->
                     <div class="flex items-center justify-between">

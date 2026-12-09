@@ -11,7 +11,7 @@ setWorkerUrl(workerUrl)
 // ------- MAP STARTER ------- //
 const map = L.map('leaflet-map', {
     zoomControl: false
-}).setView([35.69, 51.39], 5)
+}).setView([35.69, -51.39], 5)
 
 // ------- CUSTOM PIN MARKER FOR MAP ------- //
 const weatherMarkerIcon = L.divIcon({
@@ -81,7 +81,17 @@ switchModeMenu.addEventListener("click", () => {
     mapStylePopup.classList.remove("hidden")
 })
 
+// ------- ZOOM In / OUT ------- //
+const selectZoomIn = document.getElementById("selectZoomIn")
+const selectZoomOut = document.getElementById("selectZoomOut")
 
+selectZoomIn.addEventListener("click", () => {
+    map.zoomIn()
+})
+
+selectZoomOut.addEventListener("click", () => {
+    map.zoomOut()
+})
 
 // ------- CONNECTING TO API STRUCTURE------- //
 let data
@@ -110,39 +120,39 @@ async function getAPI(url, signal) {
 
 // ------- VALUES RESET ------- //
 function clearWeatherValues() {
-    selectTime.innerText = ""
-    selectName.innerText = ""
-    selectLat.innerText = ""
-    selectLong.innerText = ""
-    selectElevation.innerText = ""
+    selectTime.innerText = "--"
+    selectName.innerText = "--"
+    selectLat.innerText = "--"
+    selectLong.innerText = "--"
+    selectElevation.innerText = "--"
 
-    selectTemperature.innerText = ""
-    selectHigh.innerText = ""
-    selectLow.innerText = ""
-    selectFell.innerText = ""
+    selectTemperature.innerText = "--"
+    selectHigh.innerText = "--"
+    selectLow.innerText = "--"
+    selectFell.innerText = "--"
 
-    selectHumidity.innerText = ""
-    selectDew.innerText = ""
-    selectWindSpeed.innerText = ""
-    selectWindDirection.innerText = ""
-    selectNWGust.innerText = ""
+    selectHumidity.innerText = "--"
+    selectDew.innerText = "--"
+    selectWindSpeed.innerText = "--"
+    selectWindDirection.innerText = "--"
+    selectNWGust.innerText = "--"
 
-    selectUVIndex.innerText = ""
-    selectUVDescription.innerText = ""
-    selectVis.innerText = ""
-    selectVisDescription.innerText = ""
+    selectUVIndex.innerText = "--"
+    selectUVDescription.innerText = "--"
+    selectVis.innerText = "--"
+    selectVisDescription.innerText = "--"
 
-    selectPrecipitation.innerText = ""
-    selectPrssure.innerText = ""
-    selectPrecipitationChance.innerText = ""
+    selectPrecipitation.innerText = "--"
+    selectPrssure.innerText = "--"
+    selectPrecipitationChance.innerText = "--"
 
-    selectWeatherDescription.innerText = ""
+    selectWeatherDescription.innerText = "--"
 
-    selectNameHourly.innerText = ""
-    selectNameDaily.innerText = ""
+    selectNameHourly.innerText = "--"
+    selectNameDaily.innerText = "--"
 
-    hourlyForecastList.innerHTML = ""
-    dailyForecastList.innerHTML = ""
+    hourlyForecastList.innerHTML = "--"
+    dailyForecastList.innerHTML = "--"
 }
 
 // ------- CLICKING ON MAP ENGINE ------- //
@@ -249,49 +259,50 @@ async function openMeteo() {
     &wind_speed_unit=kmh
     &precipitation_unit=mm`.replace(/\s/g, ''))
 
-    temperature = data.current.temperature_2m
-    feelsLike = data.current.apparent_temperature
-    weatherCode = data.current.weather_code
-    isDay = data.current.is_day
-    weatherDescription = data.current.weather_code
-    timeLive = data.current.time.split("T")[1]
+    temperature = tempAPI.current.temperature_2m
+    feelsLike = tempAPI.current.apparent_temperature
+    weatherCode = tempAPI.current.weather_code
+    isDay = tempAPI.current.is_day
+    weatherDescription = tempAPI.current.weather_code
+    timeLive = tempAPI.current.time.split("T")[1]
 
-    humidity = data.current.relative_humidity_2m
-    windSpeed = data.current.wind_speed_10m
-    windDirection = data.current.wind_direction_10m
-    windGusts = data.current.wind_gusts_10m
-    pressure = data.current.pressure_msl
-    precipitation = data.current.precipitation
-    cloudCover = data.current.cloud_cover
-    dewPoint = data.current.dew_point_2m
+    humidity = tempAPI.current.relative_humidity_2m
+    windSpeed = tempAPI.current.wind_speed_10m
+    windDirection = tempAPI.current.wind_direction_10m
+    windGusts = tempAPI.current.wind_gusts_10m
+    pressure = tempAPI.current.pressure_msl
+    precipitation = tempAPI.current.precipitation
+    cloudCover = tempAPI.current.cloud_cover
+    dewPoint = tempAPI.current.dew_point_2m
     hourlyPressure = tempAPI.hourly.pressure_msl
-    hourlyTimes = data.hourly.time
+    hourlyTimes = tempAPI.hourly.time
 
     currentTimeIndex = hourlyTimes.findIndex(val => val.split("T")[1].slice(0, 2) === timeLive.slice(0, 2))
 
-    hourlyTemperatures = data.hourly.temperature_2m
-    hourlyFeelsLike = data.hourly.apparent_temperature
-    hourlyWeatherCodes = data.hourly.weather_code
-    hourlyPrecipitation = data.hourly.precipitation
-    hourlyPrecipitationProbability = data.hourly.precipitation_probability
-    hourlyWindSpeeds = data.hourly.wind_speed_10m
+    hourlyTemperatures = tempAPI.hourly.temperature_2m
+    hourlyFeelsLike = tempAPI.hourly.apparent_temperature
+    hourlyWeatherCodes = tempAPI.hourly.weather_code
+    hourlyPrecipitation = tempAPI.hourly.precipitation
+    hourlyPrecipitationProbability = tempAPI.hourly.precipitation_probability
+    hourlyWindSpeeds = tempAPI.hourly.wind_speed_10m
 
-    forecastDays = data.daily.time
-    dailyWeatherCodes = data.daily.weather_code
-    dailyMaxTemperatures = data.daily.temperature_2m_max
-    dailyMinTemperatures = data.daily.temperature_2m_min
-    dailyUVIndexes = data.daily.uv_index_max
-    hourlyVis = data.hourly.visibility
-    dailySunrises = data.daily.sunrise
-    dailySunsets = data.daily.sunset
-    dailyPrecipitation = data.daily.precipitation_sum
-    dailyPrecipitationProbability = data.daily.precipitation_probability_max
-    dailyMaxWindSpeeds = data.daily.wind_speed_10m_max
+    forecastDays = tempAPI.daily.time
+    dailyWeatherCodes = tempAPI.daily.weather_code
+    dailyMaxTemperatures = tempAPI.daily.temperature_2m_max
+    dailyMinTemperatures = tempAPI.daily.temperature_2m_min
+    dailyUVIndexes = tempAPI.daily.uv_index_max
+    hourlyVis = tempAPI.hourly.visibility
+    dailySunrises = tempAPI.daily.sunrise
+    dailySunsets = tempAPI.daily.sunset
+    dailyPrecipitation = tempAPI.daily.precipitation_sum
+    dailyPrecipitationProbability = tempAPI.daily.precipitation_probability_max
+    
+    dailyMaxWindSpeeds = tempAPI.daily.wind_speed_10m_max
 
-    latitude = data.latitude
-    longitude = data.longitude
-    timezone = data.timezone
-    elevation = data.elevation
+    latitude = tempAPI.latitude
+    longitude = tempAPI.longitude
+    timezone = tempAPI.timezone
+    elevation = tempAPI.elevation
 }
 
 // ------- FETCHING THE NAME BY COORDINATES ------- //
@@ -304,11 +315,6 @@ async function photonReverse() {
         tempApi?.features?.[0]?.properties?.county ||
         "Unknown Location"
 }
-
-const testAPI = document.getElementById("testAPI")
-testAPI.addEventListener("click", () => {
-    // photonForward("tehran")
-})
 
 let dataForward
 let searchRequest = 0
@@ -965,6 +971,7 @@ function renderValue() {
     selectFell.innerText = feelsLike
     selectTemperature.innerText = temperature
     selectWeatherDescription.innerText = getWeatherDescription(weatherCode)
+    updateWeatherScene(weatherCode, isDay)
 
     // HUMIDITY
     selectHumidity.innerText = humidity
@@ -997,7 +1004,7 @@ function renderValue() {
     // PRECIPITATION
     selectPrecipitation.innerText = dailyPrecipitation[0]
     selectPrecipitationInsight.innerText = dailyPrecipitation[0]
-    selectPrecipitationChance.innerText = dailyPrecipitationProbability[0]
+    selectPrecipitationChance.innerText = hourlyPrecipitationProbability[0]
     precipitationChart.innerHTML = createPrecipitationChart(hourlyTimes, hourlyPrecipitation, currentTimeIndex)
     selectExpectedPrecipitationInsight.innerText = dailyPrecipitation[0].toFixed(1)
     selectPrecipitationAdvice.innerText = getPrecipitationAdvice(hourlyPrecipitation, hourlyPrecipitationProbability, currentTimeIndex)
@@ -1356,4 +1363,105 @@ function chooseCity(element) {
         })
 
 
+}
+
+// ------- ON LOAD DATA ------- //
+// async function loadInitialWeather() {
+
+//     targetLat = 35.667652
+//     targetLong = 51.403595
+//     map.flyTo([targetLat, targetLong], 10, {
+//         duration: 3,
+//         easeLinearity: 0.25
+//     })
+
+
+//     skeletonHolders.forEach((val) => {
+//         val.classList.add("skeleton")
+//     })
+
+//     try {
+
+//         await Promise.all([
+//             openMeteo(),
+//             cityName = "Tehran"
+
+//         ])
+
+//         renderValue()
+
+//     } catch (error) {
+
+//         console.error("Initial weather loading failed:", error)
+
+//     } finally {
+
+//         skeletonHolders.forEach((val) => {
+//             val.classList.remove("skeleton")
+//         })
+
+//     }
+// }
+
+// loadInitialWeather()
+
+// ------- WEATHER SCENE ------- //
+function updateWeatherScene(code, isDay) {
+
+    const weatherScene = document.getElementById("weatherScene")
+    const sceneDescription = document.getElementById("sceneDescription")
+
+    weatherScene.classList.toggle("day", isDay === 1)
+    weatherScene.classList.toggle("night", isDay === 0)
+
+    const sceneClasses = [
+        "scene-clear",
+        "scene-partly",
+        "scene-cloudy",
+        "scene-rainy",
+        "scene-snowy",
+        "scene-stormy",
+        "scene-foggy"
+    ]
+
+    let sceneClass
+    let description
+
+    if (code === 0) {
+        sceneClass = "scene-clear"
+        description = "Clear sky"
+    }
+    else if (code === 1 || code === 2) {
+        sceneClass = "scene-partly"
+        description = "Partly cloudy"
+    }
+    else if (code === 3) {
+        sceneClass = "scene-cloudy"
+        description = "Overcast sky"
+    }
+    else if ([45, 48].includes(code)) {
+        sceneClass = "scene-foggy"
+        description = "Foggy conditions"
+    }
+    else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+        sceneClass = "scene-rainy"
+        description = "Rain and drizzle"
+    }
+    else if ([71, 73, 75, 77, 85, 86].includes(code)) {
+        sceneClass = "scene-snowy"
+        description = "Snowfall"
+    }
+    else if ([95, 96, 99].includes(code)) {
+        sceneClass = "scene-stormy"
+        description = "Thunderstorm"
+    }
+    else {
+        sceneClass = "scene-cloudy"
+        description = "Variable conditions"
+    }
+
+    weatherScene.classList.remove(...sceneClasses)
+    weatherScene.classList.add(sceneClass)
+
+    sceneDescription.textContent = description
 }

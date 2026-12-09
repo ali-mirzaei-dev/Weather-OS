@@ -114,9 +114,12 @@
 
     /* Standard panel / card */
     .card {
+        @apply rounded-2xl border border-border/70 bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.03)];
+    }
+    /* .card {
         @apply rounded-2xl border border-border/70 bg-surface
             shadow-[inset_0_1px_0_rgba(255,255,255,0.03)];
-    }
+    } */
 
     .section-title {
         @apply text-[15px] font-semibold tracking-tight text-text;
@@ -310,3 +313,323 @@
         opacity: 0;
     }
 }
+
+
+/* ===== WEATHER MOTION SCENE ===== */
+
+.weather-scene {
+    background: #101D20;
+    isolation: isolate;
+}
+
+.weather-art {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Hide weather elements by default */
+
+.scene-sun,
+.scene-moon,
+.scene-cloud,
+.scene-rain,
+.scene-snow,
+.scene-lightning,
+.scene-fog {
+    display: none;
+}
+
+/* DAY AND NIGHT */
+
+.weather-scene.day {
+    --sky-top: #397C99;
+    --sky-bottom: #8BC6D6;
+}
+
+.weather-scene.night {
+    --sky-top: #263A3A;
+    --sky-bottom: #101D20;
+}
+
+.sky-top {
+    stop-color: var(--sky-top);
+    transition: stop-color 1.5s ease;
+}
+
+.sky-bottom {
+    stop-color: var(--sky-bottom);
+    transition: stop-color 1.5s ease;
+}
+
+.weather-scene.day .scene-stars {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.weather-scene.night .scene-stars {
+    opacity: 1;
+    transition: opacity 1.5s ease;
+}
+
+/* SUN AND MOON VISIBILITY */
+
+.weather-scene.day .scene-sun {
+    display: block;
+}
+
+.weather-scene.night .scene-moon {
+    display: block;
+}
+
+.weather-scene.night .moon-glow {
+    animation: moon-glow 3s ease-in-out infinite;
+}
+
+/* CLEAR */
+
+.scene-clear.day .scene-sun {
+    display: block;
+}
+
+.scene-clear.night .scene-sun {
+    display: none;
+}
+
+.scene-clear .sun-glow {
+    animation: sun-glow 3s ease-in-out infinite;
+}
+
+.scene-clear .sun-rays {
+    transform-origin: 160px 72px;
+    animation: sun-rotate 24s linear infinite;
+}
+
+/* PARTLY CLOUDY */
+
+.scene-partly.day .scene-sun {
+    display: block;
+}
+
+.scene-partly.night .scene-sun {
+    display: none;
+}
+
+.scene-partly .scene-cloud {
+    display: block;
+    animation: cloud-float 5s ease-in-out infinite;
+}
+
+/* CLOUDY */
+
+.scene-cloudy .scene-cloud {
+    display: block;
+    animation: cloud-float 6s ease-in-out infinite;
+}
+
+/* RAIN */
+
+.scene-rainy .scene-cloud,
+.scene-rainy .scene-rain {
+    display: block;
+}
+
+.scene-rainy .scene-cloud {
+    animation: cloud-float 5s ease-in-out infinite;
+}
+
+.rain-drop {
+    animation: rain-fall 0.8s linear infinite;
+}
+
+.drop-two {
+    animation-delay: 0.2s;
+}
+
+.drop-three {
+    animation-delay: 0.4s;
+}
+
+.drop-four {
+    animation-delay: 0.6s;
+}
+
+.drop-five {
+    animation-delay: 0.3s;
+}
+
+.drop-six {
+    animation-delay: 0.5s;
+}
+
+/* SNOW */
+
+.scene-snowy .scene-cloud,
+.scene-snowy .scene-snow {
+    display: block;
+}
+
+.snowflake {
+    animation: snow-fall 3s ease-in-out infinite;
+}
+
+.snow-two {
+    animation-delay: 0.5s;
+}
+
+.snow-three {
+    animation-delay: 1s;
+}
+
+.snow-four {
+    animation-delay: 1.5s;
+}
+
+.snow-five {
+    animation-delay: 0.8s;
+}
+
+.snow-six {
+    animation-delay: 1.8s;
+}
+
+/* THUNDERSTORM */
+
+.scene-stormy .scene-cloud,
+.scene-stormy .scene-rain,
+.scene-stormy .scene-lightning {
+    display: block;
+}
+
+.scene-stormy .scene-lightning {
+    animation: lightning-flash 3s ease-in-out infinite;
+}
+
+/* FOG */
+
+.scene-foggy .scene-cloud,
+.scene-foggy .scene-fog {
+    display: block;
+}
+
+.fog-line {
+    animation: fog-drift 5s ease-in-out infinite alternate;
+}
+
+.fog-two {
+    animation-delay: 1s;
+}
+
+.fog-three {
+    animation-delay: 2s;
+}
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes sun-glow {
+    0%, 100% {
+        opacity: 0.12;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.28;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes sun-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes cloud-float {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(9px);
+    }
+}
+
+@keyframes rain-fall {
+    0% {
+        transform: translateY(-8px);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(18px);
+        opacity: 0;
+    }
+}
+
+@keyframes snow-fall {
+    0% {
+        transform: translate(0, -12px);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(8px, 15px);
+        opacity: 0;
+    }
+}
+
+@keyframes lightning-flash {
+    0%, 45%, 48%, 100% {
+        opacity: 0;
+    }
+
+    46%, 47% {
+        opacity: 1;
+    }
+
+    49% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes fog-drift {
+    from {
+        transform: translateX(-12px);
+        opacity: 0.25;
+    }
+
+    to {
+        transform: translateX(12px);
+        opacity: 0.8;
+    }
+}
+
+@keyframes moon-glow {
+    0%, 100% {
+        opacity: 0.10;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .weather-scene *,
+    .weather-scene *::before,
+    .weather-scene *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
