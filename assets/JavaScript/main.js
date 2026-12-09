@@ -8,10 +8,42 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 
 setWorkerUrl(workerUrl)
 
+// ------- MAP STARTER ------- //
 const map = L.map('leaflet-map', {
     zoomControl: false
 }).setView([35.69, 51.39], 5)
 
+// ------- CUSTOM PIN MARKER FOR MAP ------- //
+const weatherMarkerIcon = L.divIcon({
+    className: "",
+    html: `
+        <div class="weather-marker">
+            <div class="weather-marker-pulse"></div>
+            <div class="weather-marker-pulse pulse-delay"></div>
+
+            <svg class="weather-marker-pin" viewBox="0 0 48 58">
+                <path
+                    d="M24 2C12.4 2 3 11.4 3 23C3 38 24 56 24 56S45 38 45 23C45 11.4 35.6 2 24 2Z"
+                    fill="#C5E85A"
+                    stroke="#101312"
+                    stroke-width="2.5"
+                />
+                <circle cx="24" cy="23" r="8" fill="#101312"/>
+                <circle cx="24" cy="23" r="3" fill="#C5E85A"/>
+            </svg>
+        </div>
+    `,
+    iconSize: [28, 36],
+    iconAnchor: [14, 35]
+})
+
+// ------- ATTACHING THE MARKER TO MAP ------- //
+let selectedMarker = L.marker([35.69, 51.39], {
+    icon: weatherMarkerIcon,
+    interactive: false
+}).addTo(map)
+
+// ------- MAP STYLE ------- //
 maplibreGL({
     style: 'https://tiles.openfreemap.org/styles/positron'
 
@@ -39,7 +71,8 @@ async function getAPI(url, signal) {
     catch (error) {
         if (error.name === "AbortError") return
 
-        console.error("Weather error:", error)
+        console.error("API error:", error)
+        throw error
     }
 }
 
@@ -90,26 +123,39 @@ map.on("click", function (event) {
     targetLat = event.latlng.lat
     targetLong = event.latlng.lng
 
-    sendToast()
+    selectedMarker.setLatLng([targetLat, targetLong])
+
     clearWeatherValues()
 
+    let toast = sendToast("Updating weather...")
 
     skeletonHolders.forEach((val) => {
-        if (!val.classList.contains("skeleton")) {
-            val.classList.add("skeleton")
-        }
+        val.classList.add("skeleton")
     })
 
     Promise.all([
         openMeteo(),
         photonReverse()
-    ]).then(() => {
-        renderValue()
-        skeletonHolders.forEach((val) => {
-            val.classList.remove("skeleton")
+    ])
+        .then(() => {
+            renderValue()
+
+            map.flyTo([targetLat, targetLong], 12, {
+                duration: 1.5,
+                easeLinearity: 0.25
+            })
         })
-        toastMessage.remove()
-    })
+        .catch((error) => {
+            console.error("Location update failed:", error)
+            sendToast("Unable to update location. Please try again.")
+        })
+        .finally(() => {
+            skeletonHolders.forEach((val) => {
+                val.classList.remove("skeleton")
+            })
+
+            toast.remove()
+        })
 })
 
 
@@ -1250,19 +1296,32 @@ function chooseCity(element) {
         }
     })
 
-    openMeteo().then(() => {
+    openMeteo()
+        .then(() => {
+            renderValue()
 
-        renderValue()
+            map.flyTo([targetLat, targetLong], 12, {
+                duration: 1.5,
+                easeLinearity: 0.25
+            })
+            
+            selectedMarker.setLatLng([targetLat, targetLong])
 
-        skeletonHolders.forEach((val) => {
-            val.classList.remove("skeleton")
+            searchResults.classList.add("hidden")
+            globalSearch.value = ""
         })
+        .catch((error) => {
+            console.error("Weather loading failed:", error)
 
-        map.setView([targetLat, targetLong], 12)
-        toastMessage.remove()
-        searchResults.classList.add("hidden")
-        globalSearch.value = ""
-    })
+            sendToast("Failed to load weather. Please try again.")
+        })
+        .finally(() => {
+            skeletonHolders.forEach((val) => {
+                val.classList.remove("skeleton")
+            })
+
+            toastMessage.remove()
+        })
 
 
 }
