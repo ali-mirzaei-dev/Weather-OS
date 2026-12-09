@@ -73,8 +73,8 @@
 
     <main class="mx-auto w-full max-w-[1600px] flex-1 space-y-5 px-4 py-5 sm:px-6 sm:py-6">
 
-        <!--==================#2 WORLD MAP & HERO ==================-->
-        <!--==================================================-->
+        <!--================#2 WORLD MAP & HERO ================-->
+        <!--====================================================-->
         <section class="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_400px] 2xl:grid-cols-[minmax(0,1fr)_440px]">
 
             <!--==================#2-1 MAP ==================-->
@@ -346,8 +346,8 @@
             </aside>
         </section>
 
-        <!--==================#3 HOURLY FORECAST ==================-->
-        <!--==================================================-->
+        <!--================#3 HOURLY FORECAST ================-->
+        <!--===================================================-->
         <section class="card overflow-hidden skeleton" data-forecast="hourly">
 
             <!--==================#3-1 HOURLY HEADER ==================-->
@@ -362,8 +362,8 @@
             </div>
         </section>
 
-        <!--==================#4 SEVEN DAY FORECAST ==================-->
-        <!--==================================================-->
+        <!--================#4 SEVEN DAY FORECAST ================-->
+        <!--======================================================-->
 
         <section class="card overflow-hidden skeleton" data-forecast="daily">
             <div class="flex items-center justify-between border-b border-border/60 px-5 py-3.5">
@@ -381,14 +381,16 @@
         <section class="space-y-4">
             <div class="flex items-center justify-between px-1">
                 <h2 class="section-title">Weather Insights</h2>
-                <p class="text-xs text-text-secondary">Detailed conditions · Berlin</p>
+                <p class="text-xs text-text-secondary">Detailed conditions · <span id="selectNameInsight"></span></p>
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
 
-                <!-- 1 · Wind compass -->
+                <!--==================#5-1 WIND COPMPASS INSIGHT ==================-->
                 <article class="card flex flex-col gap-4 p-5" data-insight="wind">
-                    <header class="flex items-center justify-between">
+
+                    <!--=======#5-1-1 HEADER =======-->
+                    <div class="flex items-center justify-between">
                         <h3 class="flex items-center gap-2.5 text-[13px] font-semibold">
                             <span class="grid size-8 place-items-center rounded-lg bg-surface-hover">
                                 <svg class="icon size-4 text-text-secondary" viewBox="0 0 24 24">
@@ -399,44 +401,32 @@
                             </span>
                             Wind
                         </h3>
-                        <span class="chip">14 KM/H · NW</span>
-                    </header>
-
-                    <div class="grid place-items-center">
-                        <svg viewBox="0 0 140 140" class="h-37.5 w-37.5" role="img">
-                            <circle cx="70" cy="70" r="54" fill="none" stroke="#3A423B" stroke-width="1.5" opacity="0.7" />
-                            <!-- ticks -->
-                            <path d="M70 16v7M117 70h7M70 124v7M16 70h7" stroke="#929B91" stroke-width="1.5" stroke-linecap="round" opacity="0.75" />
-                            <path d="M105.4 34.6l2.8-2.8M105.4 105.4l2.8 2.8M34.6 105.4l-2.8 2.8M34.6 34.6l-2.8-2.8" stroke="#3A423B" stroke-width="1.5" stroke-linecap="round" />
-                            <!-- labels -->
-                            <text x="70" y="12" text-anchor="middle" font-size="8.5" fill="#929B91">N</text>
-                            <text x="128" y="73" text-anchor="middle" font-size="8.5" fill="#929B91">E</text>
-                            <text x="70" y="135" text-anchor="middle" font-size="8.5" fill="#929B91">S</text>
-                            <text x="12" y="73" text-anchor="middle" font-size="8.5" fill="#929B91">W</text>
-                            <!-- needle (315°) -->
-                            <g transform="rotate(-45 70 70)">
-                                <polygon points="70,20 64.5,70 75.5,70" fill="#C5E85A" />
-                                <polygon points="64.5,70 75.5,70 70,88" fill="#929B91" opacity="0.5" />
-                            </g>
-                            <circle cx="70" cy="70" r="4.5" fill="#101312" stroke="#3A423B" stroke-width="1.5" />
-                        </svg>
+                        <p class="chip"><span id="selectWindSpeedInsight"></span> KM/H · <span id="selectWindDirection1"></span></p>
                     </div>
 
+                    <!--=======#5-1-2 COMPASS SVG =======-->
+                    <div id="windCompass" class="grid place-items-center">
+
+                    </div>
+
+                    <!--=======#5-1-3 DETAILS =======-->
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Direction</span>
-                            <span class="font-semibold tabular-nums">315° · NW</span>
+                            <p class="font-semibold tabular-nums"><span id="selectWindDegreeInsight"></span>° · <span id="selectWindDirection2"></span></p>
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Gusts</span>
-                            <span class="font-semibold tabular-nums">28 km/h</span>
+                            <span class="font-semibold tabular-nums"><span id="selectWindGustsInsights"></span> km/h</span>
                         </div>
                     </div>
                 </article>
 
-                <!-- 2 · Humidity ring -->
+                <!--==================#5-2 HUMIDITY INSIGHT ==================-->
                 <article class="card flex flex-col gap-4 p-5" data-insight="humidity">
-                    <header class="flex items-center justify-between">
+
+                    <!--=======#5-2-1 HEADER =======-->
+                    <div class="flex items-center justify-between">
                         <h3 class="flex items-center gap-2.5 text-[13px] font-semibold">
                             <span class="grid size-8 place-items-center rounded-lg bg-surface-hover">
                                 <svg class="icon size-4 text-text-secondary" viewBox="0 0 24 24">
@@ -446,38 +436,38 @@
                             </span>
                             Humidity
                         </h3>
-                        <span class="chip">62% RH</span>
-                    </header>
+                        <p class="chip"><span id="selectHumidityInsight"></span>% RH</p>
+                    </div>
 
+                    <!--=======#5-2-2 SVG =======-->
                     <div class="relative mx-auto grid h-37.5 w-37.5 place-items-center">
-                        <svg viewBox="0 0 140 140" class="h-full w-full" role="img">
-                            <circle cx="70" cy="70" r="54" fill="none" stroke="#3A423B" stroke-width="9" opacity="0.45" />
-                            <circle cx="70" cy="70" r="54" fill="none" stroke="#C5E85A" stroke-width="9" stroke-linecap="round"
-                                pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 70 70)" class="draw-chart" />
-                        </svg>
+                        <div id="humidityGauge" class="absolute inset-0"></div>
                         <div class="absolute inset-0 grid place-items-center">
                             <div class="text-center">
-                                <p class="text-[26px] font-semibold leading-none tabular-nums">62%</p>
+                                <p class="text-[26px] font-semibold leading-none tabular-nums"><span id="selectHumidityGauge"></span>%</p>
                                 <p class="mt-1.5 text-[9px] font-semibold tracking-[0.18em] text-text-secondary">RELATIVE</p>
                             </div>
                         </div>
                     </div>
 
+                    <!--=======#5-2-3 DETAILS =======-->
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Dew point</span>
-                            <span class="font-semibold tabular-nums">11°</span>
+                            <p class="font-semibold tabular-nums"><span id="selectDewPointInsight"></span>°</p>
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Comfort</span>
-                            <span class="font-semibold">Good</span>
+                            <span id="selectHumidityComfort" class="font-semibold"></span>
                         </div>
                     </div>
                 </article>
 
-                <!-- 3 · UV index gauge -->
+                <!--==================#5-3 UV INDEX INSIGHT ==================-->
                 <article class="card flex flex-col gap-4 p-5" data-insight="uv">
-                    <header class="flex items-center justify-between">
+
+                    <!--=======#5-3-1 HEADER =======-->
+                    <div class="flex items-center justify-between">
                         <h3 class="flex items-center gap-2.5 text-[13px] font-semibold">
                             <span class="grid size-8 place-items-center rounded-lg bg-surface-hover">
                                 <svg class="icon size-4 text-text-secondary" viewBox="0 0 24 24">
@@ -494,37 +484,32 @@
                             </span>
                             UV Index
                         </h3>
-                        <span class="chip">4 / 11</span>
-                    </header>
-
-                    <div class="grid place-items-center">
-                        <svg viewBox="0 0 180 104" class="h-37.5 w-auto" role="img">
-                            <path d="M20 92 A70 70 0 0 1 160 92" fill="none" stroke="#3A423B" stroke-width="9" stroke-linecap="round" opacity="0.45" />
-                            <path d="M20 92 A70 70 0 0 1 60.9 28.3" fill="none" stroke="#C5E85A" stroke-width="9" stroke-linecap="round"
-                                pathLength="100" stroke-dasharray="36.4 100" class="draw-chart" />
-                            <path d="M20 92H14M44.2 39.1 40.2 34.6M100 22.7l0.8-5.9M148.9 54.2l5-3.3M160 92h6" stroke="#929B91" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
-                            <line x1="90" y1="92" x2="66.7" y2="41.1" stroke="#C5E85A" stroke-width="2.5" stroke-linecap="round" />
-                            <circle cx="90" cy="92" r="4" fill="#101312" stroke="#3A423B" stroke-width="1.5" />
-                            <text x="16" y="103" text-anchor="middle" font-size="8" fill="#929B91">0</text>
-                            <text x="166" y="103" text-anchor="middle" font-size="8" fill="#929B91">11</text>
-                        </svg>
+                        <span id="selectUVIndexInsight" class="chip"></span>
                     </div>
 
+                    <!--=======#5-3-2 SVG =======-->
+                    <div class="grid place-items-center">
+                        <div id="uvGauge" class="grid place-items-center"></div>
+                    </div>
+
+                    <!--=======#5-3-3 DETAILS =======-->
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Level</span>
-                            <span class="font-semibold">Moderate</span>
+                            <span id="selectUVIndexDescriptionInsight" class="font-semibold">Moderate</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-text-secondary">Peak</span>
-                            <span class="font-semibold tabular-nums">6 · 13:00</span>
+                            <span class="text-text-secondary">Protection</span>
+                            <span id="selectUVProtection" class="font-semibold"></span>
                         </div>
                     </div>
                 </article>
 
-                <!-- 4 · Daylight arc -->
+                <!--==================#5-4 DAYLIGHT ARC INSIGHT ==================-->
                 <article class="card flex flex-col gap-4 p-5" data-insight="daylight">
-                    <header class="flex items-center justify-between">
+
+                    <!--=======#5-4-1 HEADER =======-->
+                    <div class="flex items-center justify-between">
                         <h3 class="flex items-center gap-2.5 text-[13px] font-semibold">
                             <span class="grid size-8 place-items-center rounded-lg bg-surface-hover">
                                 <svg class="icon size-4 text-text-secondary" viewBox="0 0 24 24">
@@ -540,38 +525,32 @@
                             </span>
                             Daylight
                         </h3>
-                        <span class="chip">7H 50M</span>
-                    </header>
-
-                    <div class="grid place-items-center">
-                        <svg viewBox="0 0 200 112" class="h-37.5 w-auto" role="img">
-                            <path d="M22 88 A78 78 0 0 1 178 88" fill="none" stroke="#3A423B" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.75" />
-                            <line x1="8" y1="88" x2="192" y2="88" stroke="#3A423B" stroke-width="1.5" opacity="0.8" />
-                            <circle cx="22" cy="88" r="2.2" fill="#929B91" />
-                            <circle cx="178" cy="88" r="2.2" fill="#541F32" stroke="#8A4258" stroke-width="0.8" />
-                            <!-- sun (current position) -->
-                            <circle cx="170.5" cy="54.7" r="6" fill="#C5E85A" />
-                            <path d="M170.5 42.7v4M181 54.7h4M177.7 47.5l3-3M163.3 47.5l-3-3" stroke="#C5E85A" stroke-width="1.8" stroke-linecap="round" />
-                            <text x="22" y="104" text-anchor="middle" font-size="9" fill="#929B91">07:48</text>
-                            <text x="178" y="104" text-anchor="middle" font-size="9" fill="#929B91">15:38</text>
-                        </svg>
+                        <span id="selectDaylightDuration" class="chip"></span>
                     </div>
 
+                    <!--=======#5-4-2 SVG =======-->
+                    <div class="grid place-items-center">
+                        <div id="daylightGauge" class="grid place-items-center"></div>
+                    </div>
+
+                    <!--=======#5-4-3 DETAILS =======-->
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Remaining today</span>
-                            <span class="font-semibold tabular-nums">1 h 06 m</span>
+                            <span id="selectDaylightRemaining" class="font-semibold tabular-nums"></span>
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Solar noon</span>
-                            <span class="font-semibold tabular-nums">11:43</span>
+                            <span id="selectSolarNoon" class="font-semibold tabular-nums"></span>
                         </div>
                     </div>
                 </article>
 
-                <!-- 5 · Precipitation bars -->
+                <!--==================#5-5 PRECIPITATION BARS INSIGHT ==================-->
                 <article class="card flex flex-col gap-4 p-5" data-insight="precipitation">
-                    <header class="flex items-center justify-between">
+
+                    <!--=======#5-5-1 HEADER =======-->
+                    <div class="flex items-center justify-between">
                         <h3 class="flex items-center gap-2.5 text-[13px] font-semibold">
                             <span class="grid size-8 place-items-center rounded-lg bg-surface-hover">
                                 <svg class="icon size-4 text-text-secondary" viewBox="0 0 24 24">
@@ -582,61 +561,30 @@
                             </span>
                             Precipitation
                         </h3>
-                        <span class="chip">3.2 MM</span>
-                    </header>
-
-                    <div class="flex h-26 items-end gap-1.5 px-0.5" role="img">
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="15:00 · 0.0 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/70 h-[6%]" style="animation-delay: 0ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="16:00 · 0.2 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/70 h-[21%]" style="animation-delay: 60ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="17:00 · 0.6 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/80 h-[50%]" style="animation-delay: 120ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="18:00 · 1.2 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary h-[94%]" style="animation-delay: 180ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="19:00 · 0.8 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/80 h-[65%]" style="animation-delay: 240ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="20:00 · 0.3 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/70 h-[28%]" style="animation-delay: 300ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="21:00 · 0.1 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/60 h-[13%]" style="animation-delay: 360ms;"></div>
-                        </div>
-                        <div class="flex h-full min-w-0 flex-1 items-end" title="22:00 · 0.0 mm">
-                            <div class="bar-grow w-full rounded-[3px] bg-primary/60 h-[6%]" style="animation-delay: 420ms;"></div>
-                        </div>
-                    </div>
-                    <div class="flex gap-1.5 px-0.5">
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">15</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">16</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">17</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">18</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">19</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">20</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">21</span>
-                        <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">22</span>
+                        <p class="chip"><span id="selectPrecipitationInsight"></span> MM</p>
                     </div>
 
+                    <!--=======#5-5-2 BARS =======-->
+                    <div id="precipitationChart"></div>
+
+                    <!--=======#5-5-3 DETAILS =======-->
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
                         <div class="flex items-center justify-between">
                             <span class="text-text-secondary">Expected today</span>
-                            <span class="font-semibold tabular-nums">3.2 mm</span>
+                            <p class="font-semibold tabular-nums"><span id="selectExpectedPrecipitationInsight"></span> mm</p>
                         </div>
-                        <div class="flex items-center justify-between">
-                            <span class="text-text-secondary">Likely window</span>
-                            <span class="font-semibold tabular-nums">17:00 – 19:00</span>
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="shrink-0 text-text-secondary">Advice</span>
+                            <span id="selectPrecipitationAdvice" class="text-right font-semibold"></span>
                         </div>
                     </div>
                 </article>
 
-                <!-- 6 · Pressure trend -->
+                <!--==================#5-6 PRESSURE INSIGHT ==================-->
                 <article class="card flex flex-col gap-4 p-5" data-insight="pressure">
-                    <header class="flex items-center justify-between">
+
+                    <!--=======#-- HEADER =======-->
+                    <div class="flex items-center justify-between">
                         <h3 class="flex items-center gap-2.5 text-[13px] font-semibold">
                             <span class="grid size-8 place-items-center rounded-lg bg-surface-hover">
                                 <svg class="icon size-4 text-text-secondary" viewBox="0 0 24 24">
@@ -646,31 +594,25 @@
                             </span>
                             Pressure
                         </h3>
-                        <span class="chip">1014 HPA</span>
-                    </header>
+                        <p class="chip"><span id="selectPressureInsight"></span> HPA</p>
+                    </div>
 
                     <div class="flex h-26 flex-col justify-center gap-3">
-                        <p class="text-[26px] font-semibold leading-none tabular-nums">
-                            1014<span class="ml-1 text-xs font-medium text-text-secondary">hPa</span>
+                        <p id="selectPressureInsight2" class="text-[26px] font-semibold leading-none tabular-nums">
+                            <span class="ml-1 text-xs font-medium text-text-secondary">hPa</span>
                         </p>
-                        <svg viewBox="0 0 200 56" class="h-14 w-full" role="img">
-                            <line x1="0" y1="40" x2="200" y2="40" stroke="#3A423B" stroke-width="1" stroke-dasharray="2 4" opacity="0.8" />
-                            <text x="4" y="36.5" font-size="7" fill="#929B91">1014</text>
-                            <path d="M0 16 27.7 20.8 55.4 25.6 83.1 32 110.9 38.4 138.6 40 166.3 37.6 194 33.6 V56 H0 Z" fill="#C5E85A" opacity="0.08" />
-                            <polyline points="0,16 27.7,20.8 55.4,25.6 83.1,32 110.9,38.4 138.6,40 166.3,37.6 194,33.6"
-                                fill="none" stroke="#C5E85A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                            <circle cx="194" cy="33.6" r="3" fill="#C5E85A" />
-                        </svg>
+                        <div id="pressureChart"></div>
                     </div>
 
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
                         <div class="flex items-center justify-between">
-                            <span class="text-text-secondary">24 h change</span>
-                            <span class="font-semibold tabular-nums">−2.2 hPa</span>
+                            <span class="text-text-secondary">Pressure level</span>
+                            <span id="selectPressureLevel" class="font-semibold">--</span>
                         </div>
+
                         <div class="flex items-center justify-between">
-                            <span class="text-text-secondary">Trend</span>
-                            <span class="font-semibold">Stabilising</span>
+                            <span class="text-text-secondary">Conditions</span>
+                            <span id="selectPressureAdvice" class="font-semibold">--</span>
                         </div>
                     </div>
                 </article>

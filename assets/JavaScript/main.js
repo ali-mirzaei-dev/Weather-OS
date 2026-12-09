@@ -136,6 +136,7 @@ let hourlyWeatherCodes
 let hourlyPrecipitation
 let hourlyPrecipitationProbability
 let hourlyWindSpeeds
+let hourlyPressure
 
 let forecastDays
 let dailyWeatherCodes
@@ -160,7 +161,7 @@ async function openMeteo() {
     latitude=${targetLat}
     &longitude=${targetLong}
     &current=temperature_2m,apparent_temperature,dew_point_2m,weather_code,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation,cloud_cover,is_day
-    &hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index,visibility
+    &hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index,visibility,pressure_msl
     &daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset,precipitation_sum,precipitation_probability_max,wind_speed_10m_max
     &forecast_days=7
     &timezone=auto
@@ -183,7 +184,7 @@ async function openMeteo() {
     precipitation = data.current.precipitation
     cloudCover = data.current.cloud_cover
     dewPoint = data.current.dew_point_2m
-
+    hourlyPressure = tempAPI.hourly.pressure_msl
     hourlyTimes = data.hourly.time
 
     currentTimeIndex = hourlyTimes.findIndex(val => val.split("T")[1].slice(0, 2) === timeLive.slice(0, 2))
@@ -346,13 +347,423 @@ function getWeatherDescription(code) {
 // ------- WEATHER DIRECTION FINDER ------- //
 function getWindDirection(degrees) {
     const directions = [
-        "N", "NNE", "NE", "ENE",
-        "E", "ESE", "SE", "SSE",
-        "S", "SSW", "SW", "WSW",
-        "W", "WNW", "NW", "NNW"
+        "N", "NE", "E", "SE",
+        "S", "SW", "W", "NW"
     ]
 
-    return directions[Math.round(degrees / 22.5) % 16]
+    return directions[Math.round(degrees / 45) % 8]
+}
+
+// ------- WIND COMPASS SVG GENERATOR ------- //
+function createWindCompass(degrees) {
+
+    let rotation = ((degrees % 360) + 360) % 360
+
+    return `
+        <svg viewBox="0 0 140 140"
+            class="h-37.5 w-37.5"
+            role="img"
+            aria-label="Wind direction: ${rotation} degrees">
+
+            <circle cx="70" cy="70" r="54"
+                fill="none" stroke="#3A423B"
+                stroke-width="1.5" opacity="0.7" />
+
+            <!-- Ticks -->
+            <path d="M70 16v7M117 70h7M70 124v7M16 70h7"
+                stroke="#929B91" stroke-width="1.5"
+                stroke-linecap="round" opacity="0.75" />
+
+            <path d="M105.4 34.6l2.8-2.8M105.4 105.4l2.8 2.8M34.6 105.4l-2.8 2.8M34.6 34.6l-2.8-2.8"
+                stroke="#3A423B" stroke-width="1.5"
+                stroke-linecap="round" />
+
+            <!-- Labels -->
+            <text x="70" y="12" text-anchor="middle" font-size="8.5" fill="#929B91">N</text>
+            <text x="128" y="73" text-anchor="middle" font-size="8.5" fill="#929B91">E</text>
+            <text x="70" y="135" text-anchor="middle" font-size="8.5" fill="#929B91">S</text>
+            <text x="12" y="73" text-anchor="middle" font-size="8.5" fill="#929B91">W</text>
+
+            <!-- Dynamic needle -->
+            <g transform="rotate(${rotation} 70 70)">
+                <polygon points="70,20 64.5,70 75.5,70" fill="#C5E85A" />
+                <polygon points="64.5,70 75.5,70 70,88"
+                    fill="#929B91" opacity="0.5" />
+            </g>
+
+            <circle cx="70" cy="70" r="4.5"
+                fill="#101312" stroke="#3A423B" stroke-width="1.5" />
+        </svg>
+    `
+}
+
+// ------- HUMIDITY SVG GENERATOR ------- //
+function createHumidityGauge(humidity) {
+    let value = Math.max(0, Math.min(100, humidity))
+
+    return `
+        <svg viewBox="0 0 140 140" class="h-full w-full" role="img"
+            aria-label="Humidity: ${value}%">
+
+            <circle cx="70" cy="70" r="54"
+                fill="none"
+                stroke="#3A423B"
+                stroke-width="9"
+                opacity="0.45" />
+
+            <circle cx="70" cy="70" r="54"
+                fill="none"
+                stroke="#C5E85A"
+                stroke-width="9"
+                stroke-linecap="round"
+                pathLength="100"
+                stroke-dasharray="${value} 100"
+                transform="rotate(-90 70 70)"
+                class="draw-chart" />
+        </svg>
+    `
+}
+
+// ------- HUMIDITY COMFORT ------- //
+function getHumidityComfort(humidity) {
+    if (humidity <= 30) return "Dry"
+    if (humidity <= 40) return "Slightly Dry"
+    if (humidity <= 60) return "Comfortable"
+    if (humidity <= 70) return "Slightly Humid"
+    if (humidity <= 80) return "Humid"
+    return "Very Humid"
+}
+
+// ------- UV INDEX GAUGE SVG GENERATOR------- //
+function createUVGauge(uvIndex) {
+    let value = Math.max(0, Math.min(11, uvIndex))
+    let percentage = (value / 11) * 100
+
+    let angle = 180 - (value / 11) * 180
+    let radians = angle * Math.PI / 180
+
+    let centerX = 90
+    let centerY = 92
+    let needleLength = 56
+
+    let needleX = centerX + needleLength * Math.cos(radians)
+    let needleY = centerY - needleLength * Math.sin(radians)
+
+    return `
+        <svg viewBox="0 0 180 104" class="h-37.5 w-auto" role="img"
+            aria-label="UV Index: ${value} out of 11">
+
+            <!-- Background arc -->
+            <path d="M20 92 A70 70 0 0 1 160 92"
+                fill="none" stroke="#3A423B"
+                stroke-width="9" stroke-linecap="round" opacity="0.45" />
+
+            <!-- Progress arc -->
+            <path d="M20 92 A70 70 0 0 1 160 92"
+                fill="none" stroke="#C5E85A"
+                stroke-width="9" stroke-linecap="round"
+                pathLength="100"
+                stroke-dasharray="${percentage} 100"
+                class="draw-chart" />
+
+            <!-- Gauge ticks -->
+            <path d="M20 92H14M44.2 39.1 40.2 34.6M90 22V16M135.8 39.1l4-4.5M160 92h6"
+                stroke="#929B91" stroke-width="1.4"
+                stroke-linecap="round" opacity="0.7" />
+
+            <!-- Needle -->
+            <line x1="${centerX}" y1="${centerY}"
+                x2="${needleX}" y2="${needleY}"
+                stroke="#C5E85A" stroke-width="2.5"
+                stroke-linecap="round" />
+
+            <circle cx="90" cy="92" r="4"
+                fill="#101312" stroke="#3A423B" stroke-width="1.5" />
+
+            <!-- Scale labels -->
+            <text x="16" y="103" text-anchor="middle"
+                font-size="8" fill="#929B91">0</text>
+
+            <text x="166" y="103" text-anchor="middle"
+                font-size="8" fill="#929B91">11</text>
+        </svg>
+    `
+}
+
+// ------- UV PROTECTION ------- //
+function getUVProtection(uvIndex) {
+    if (uvIndex <= 2) return "No protection needed"
+    if (uvIndex <= 5) return "Wear sunscreen"
+    if (uvIndex <= 7) return "Extra protection"
+    if (uvIndex <= 10) return "Avoid midday sun"
+    return "Avoid sun exposure"
+}
+
+// ------- DAYLIGHT ARC SVG GENERATOR ------- //
+function createDaylightGauge(sunrise, sunset, currentTime) {
+    function getMinutes(time) {
+        let clock = time.split("T").pop().slice(0, 5)
+        let [hours, minutes] = clock.split(":").map(Number)
+
+        return hours * 60 + minutes
+    }
+
+    let sunriseMinutes = getMinutes(sunrise)
+    let sunsetMinutes = getMinutes(sunset)
+    let currentMinutes = getMinutes(currentTime)
+
+    let daylightDuration = sunsetMinutes - sunriseMinutes
+
+    let progress = Math.max(
+        0,
+        Math.min(1, (currentMinutes - sunriseMinutes) / daylightDuration)
+    )
+
+    let angle = Math.PI * progress
+    let sunX = 100 - 78 * Math.cos(angle)
+    let sunY = 88 - 78 * Math.sin(angle)
+
+    let isDaylight = currentMinutes >= sunriseMinutes &&
+        currentMinutes <= sunsetMinutes
+
+    return `
+        <svg viewBox="0 0 200 112" class="h-37.5 w-auto" role="img"
+            aria-label="Daylight from ${sunrise} to ${sunset}">
+
+            <!-- Background arc -->
+            <path d="M22 88 A78 78 0 0 1 178 88"
+                fill="none" stroke="#3A423B"
+                stroke-width="1.5" stroke-dasharray="3 5"
+                opacity="0.75" />
+
+            <!-- Baseline -->
+            <line x1="8" y1="88" x2="192" y2="88"
+                stroke="#3A423B" stroke-width="1.5" opacity="0.8" />
+
+            <!-- Sunrise marker -->
+            <circle cx="22" cy="88" r="2.2" fill="#929B91" />
+
+            <!-- Sunset marker -->
+            <circle cx="178" cy="88" r="2.2"
+                fill="#541F32" stroke="#8A4258" stroke-width="0.8" />
+
+            ${isDaylight ? `
+                <!-- Dynamic sun -->
+                <circle cx="${sunX}" cy="${sunY}" r="6"
+                    fill="#C5E85A" />
+
+                <path d="
+                    M${sunX} ${sunY - 12}v4
+                    M${sunX + 10.5} ${sunY}h4
+                    M${sunX + 7.2} ${sunY - 7.2}l3-3
+                    M${sunX - 7.2} ${sunY - 7.2}l-3-3
+                "
+                    stroke="#C5E85A" stroke-width="1.8"
+                    stroke-linecap="round" />
+            ` : ""}
+
+            <!-- Sunrise and sunset times -->
+            <text x="22" y="104" text-anchor="middle"
+                font-size="9" fill="#929B91">${sunrise.slice(-5)}</text>
+
+            <text x="178" y="104" text-anchor="middle"
+                font-size="9" fill="#929B91">${sunset.slice(-5)}</text>
+        </svg>
+    `
+}
+
+// ------- DAYLIGHT DETAILS ------- //
+function getDaylightDetails(sunrise, sunset, currentTime) {
+
+    function getMinutes(time) {
+        let clock = time.includes("T") ? time.split("T")[1] : time
+        let [hours, minutes] = clock.slice(0, 5).split(":").map(Number)
+
+        return hours * 60 + minutes
+    }
+
+    function formatDuration(minutes) {
+        let hours = Math.floor(minutes / 60)
+        let remainingMinutes = minutes % 60
+
+        return `${hours}H ${String(remainingMinutes).padStart(2, "0")}M`
+    }
+
+    function formatTime(minutes) {
+        let hours = Math.floor(minutes / 60)
+        let mins = minutes % 60
+
+        return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`
+    }
+
+    let sunriseMinutes = getMinutes(sunrise)
+    let sunsetMinutes = getMinutes(sunset)
+    let currentMinutes = getMinutes(currentTime)
+
+    let daylightDuration = sunsetMinutes - sunriseMinutes
+    let solarNoon = Math.floor((sunriseMinutes + sunsetMinutes) / 2)
+
+    let remaining = ""
+
+    if (currentMinutes < sunriseMinutes) {
+        remaining = `Starts in ${formatDuration(sunriseMinutes - currentMinutes)}`
+    } else if (currentMinutes < sunsetMinutes) {
+        remaining = formatDuration(sunsetMinutes - currentMinutes)
+    } else {
+        remaining = "Daylight ended"
+    }
+
+    return {
+        duration: formatDuration(daylightDuration),
+        remaining: remaining,
+        solarNoon: formatTime(solarNoon)
+    }
+}
+
+// ------- PRECIPITATION CHART GENERATOR ------- //
+function createPrecipitationChart(times, precipitation, startIndex) {
+    let chartTimes = times.slice(startIndex, startIndex + 8)
+    let chartValues = precipitation.slice(startIndex, startIndex + 8)
+
+    let maxPrecipitation = Math.max(...chartValues, 0.1)
+
+    let bars = chartValues.map((value, index) => {
+        let height = value === 0
+            ? 6
+            : Math.max((value / maxPrecipitation) * 100, 6)
+
+        let opacity = value === 0 ? "bg-primary/40" :
+            value < maxPrecipitation * 0.4 ? "bg-primary/60" :
+                value < maxPrecipitation * 0.75 ? "bg-primary/80" :
+                    "bg-primary"
+
+        let hour = chartTimes[index].split("T")[1].slice(0, 2)
+
+        return `
+            <div class="flex h-full min-w-0 flex-1 items-end"
+                title="${hour}:00 · ${value.toFixed(1)} mm">
+
+                <div class="bar-grow w-full rounded-[3px] ${opacity}"
+                    style="height: ${height}%; animation-delay: ${index * 60}ms;">
+                </div>
+            </div>
+        `
+    }).join("")
+
+    let labels = chartTimes.map(time => {
+        let hour = time.split("T")[1].slice(0, 2)
+
+        return `
+            <span class="min-w-0 flex-1 text-center font-mono text-[9px] text-text-secondary">
+                ${hour}
+            </span>
+        `
+    }).join("")
+
+    return `
+        <div class="flex h-26 items-end gap-1.5 px-0.5" role="img"
+            aria-label="Hourly precipitation forecast for the next 8 hours">
+            ${bars}
+        </div>
+
+        <div class="flex gap-1.5 px-0.5">
+            ${labels}
+        </div>
+    `
+}
+
+// ------- PRECIPITATION ADVICE ------- //
+function getPrecipitationAdvice(precipitation, probability, startIndex) {
+    let nextHoursPrecip = precipitation.slice(startIndex, startIndex + 8)
+    let nextHoursProbability = probability.slice(startIndex, startIndex + 8)
+
+    let maxRain = Math.max(...nextHoursPrecip, 0)
+    let maxChance = Math.max(...nextHoursProbability, 0)
+
+    if (maxChance >= 70 || maxRain >= 2) {
+        return "Take an umbrella ☂"
+    }
+
+    if (maxChance >= 40 || maxRain >= 0.5) {
+        return "Bring a light umbrella"
+    }
+
+    if (maxChance >= 20 || maxRain > 0) {
+        return "Possible light rain"
+    }
+
+    return "No umbrella needed"
+}
+
+// ------- PRESSURE CHART SVG GENERATOR ------- //
+function createPressureChart(pressures, startIndex) {
+    let values = pressures.slice(startIndex, startIndex + 8)
+
+    if (values.length < 2) return ""
+
+    let minPressure = Math.min(...values)
+    let maxPressure = Math.max(...values)
+
+    // Prevent division by zero when all values are equal
+    let range = maxPressure - minPressure || 1
+
+    let points = values.map((value, index) => {
+        let x = (index / (values.length - 1)) * 194
+
+        let y = 40 - ((value - minPressure) / range) * 28
+
+        return `${x},${y}`
+    })
+
+    let firstPoint = points[0].split(",")
+    let lastPoint = points[points.length - 1].split(",")
+
+    let areaPath = `
+        M${firstPoint[0]} ${firstPoint[1]}
+        ${points.slice(1).map(point => `L${point}`).join(" ")}
+        L194 56 L0 56 Z
+    `
+
+    return `
+        <svg viewBox="0 0 200 56"
+            class="h-14 w-full"
+            role="img"
+            aria-label="Hourly atmospheric pressure trend">
+
+            <!-- Reference line -->
+            <line x1="0" y1="40" x2="200" y2="40"
+                stroke="#3A423B" stroke-width="1"
+                stroke-dasharray="2 4" opacity="0.8" />
+
+            <!-- Pressure area -->
+            <path d="${areaPath}"
+                fill="#C5E85A" opacity="0.08" />
+
+            <!-- Trend line -->
+            <polyline points="${points.join(" ")}"
+                fill="none" stroke="#C5E85A"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+
+            <!-- Current pressure marker -->
+            <circle cx="${lastPoint[0]}" cy="${lastPoint[1]}"
+                r="3" fill="#C5E85A" />
+        </svg>
+    `
+}
+
+// ------- PRESSURE LEVEL ------- //
+function getPressureLevel(pressure) {
+    if (pressure < 1000) return "Low"
+    if (pressure < 1020) return "Normal"
+    return "High"
+}
+
+// ------- PRESSURE ADVICE ------- //
+function getPressureAdvice(pressure) {
+    if (pressure < 1000) return "Unsettled weather"
+    if (pressure < 1020) return "Moderate conditions"
+    return "Generally stable"
 }
 
 // ------- RENDERING THE VALUES IN HTML ------- //
@@ -367,6 +778,8 @@ const selectLow = document.getElementById("selectLow")
 const selectFell = document.getElementById("selectFell")
 const selectHumidity = document.getElementById("selectHumidity")
 const selectDew = document.getElementById("selectDew")
+const humidityGauge = document.getElementById("humidityGauge")
+const selectHumidityGauge = document.getElementById("selectHumidityGauge")
 const selectWindSpeed = document.getElementById("selectWindSpeed")
 const selectUVIndex = document.getElementById("selectUVIndex")
 const selectUVDescription = document.getElementById("selectUVDescription")
@@ -384,6 +797,33 @@ const selectWindDirection = document.getElementById("selectWindDirection")
 let selectWeatherIcon = document.getElementById("selectWeatherIcon")
 selectWeatherIcon.outerHTML = createWeatherIcon(getWeatherIcon(weatherCode))
 selectWindDirection.innerText = getWindDirection(windDirection)
+const selectNameInsight = document.getElementById("selectNameInsight")
+const selectWindSpeedInsight = document.getElementById("selectWindSpeedInsight")
+const windCompass = document.getElementById("windCompass")
+const selectWindDirection1 = document.getElementById("selectWindDirection1")
+const selectWindDirection2 = document.getElementById("selectWindDirection2")
+const selectWindDegreeInsight = document.getElementById("selectWindDegreeInsight")
+const selectWindGustsInsights = document.getElementById("selectWindGustsInsights")
+const selectHumidityInsight = document.getElementById("selectHumidityInsight")
+const selectDewPointInsight = document.getElementById("selectDewPointInsight")
+const selectHumidityComfort = document.getElementById("selectHumidityComfort")
+const selectUVIndexInsight = document.getElementById("selectUVIndexInsight")
+const selectUVIndexDescriptionInsight = document.getElementById("selectUVIndexDescriptionInsight")
+const uvGauge = document.getElementById("uvGauge")
+const selectUVProtection = document.getElementById("selectUVProtection")
+const daylightGauge = document.getElementById("daylightGauge")
+const selectDaylightDuration = document.getElementById("selectDaylightDuration")
+const selectDaylightRemaining = document.getElementById("selectDaylightRemaining")
+const selectSolarNoon = document.getElementById("selectSolarNoon")
+const selectPrecipitationInsight = document.getElementById("selectPrecipitationInsight")
+const precipitationChart = document.getElementById("precipitationChart")
+const selectExpectedPrecipitationInsight = document.getElementById("selectExpectedPrecipitationInsight")
+const selectPrecipitationAdvice = document.getElementById("selectPrecipitationAdvice")
+const selectPressureInsight = document.getElementById("selectPressureInsight")
+const selectPressureInsight2 = document.getElementById("selectPressureInsight2")
+const pressureChart = document.getElementById("pressureChart")
+const selectPressureLevel = document.getElementById("selectPressureLevel")
+const selectPressureAdvice = document.getElementById("selectPressureAdvice")
 
 // const  = document.getElementById("")
 
@@ -392,31 +832,79 @@ function renderValue() {
     hourlyForecastList.innerHTML = ""
     dailyForecastList.innerHTML = ""
 
-    // ------- RENDERING THE STATIC VALUES
-    selectTime.innerText = timeLive
+    // ------- NAME
     selectName.innerText = cityName
+    selectNameInsight.innerText = cityName
+    selectNameHourly.innerText = cityName
+    selectNameDaily.innerText = cityName
+
+    // COORDINATES
     selectLat.innerText = targetLat.toFixed(2)
     selectLong.innerText = targetLong.toFixed(2)
     selectElevation.innerText = elevation
+
+    // TIME
+    selectTime.innerText = timeLive
+    daylightGauge.innerHTML = createDaylightGauge(dailySunrises[0], dailySunsets[0], timeLive)
+    let daylight = getDaylightDetails(dailySunrises[0], dailySunsets[0], timeLive)
+    selectDaylightDuration.innerText = daylight.duration
+    selectDaylightRemaining.innerText = daylight.remaining
+    selectSolarNoon.innerText = daylight.solarNoon
+
+    // TEMPERATURE
     selectHigh.innerText = dailyMaxTemperatures[0]
     selectLow.innerText = dailyMinTemperatures[0]
     selectFell.innerText = feelsLike
     selectTemperature.innerText = temperature
+    selectWeatherDescription.innerText = getWeatherDescription(weatherCode)
+
+    // HUMIDITY
     selectHumidity.innerText = humidity
+    selectHumidityInsight.innerText = humidity
     selectDew.innerText = dewPoint
+    selectDewPointInsight.innerText = dewPoint
+    humidityGauge.innerHTML = createHumidityGauge(humidity)
+    selectHumidityGauge.innerText = humidity
+    selectHumidityComfort.innerText = getHumidityComfort(humidity)
+
+    // WIND
     selectWindSpeed.innerText = windSpeed
+    selectWindSpeedInsight.innerText = windSpeed
+    windCompass.innerHTML = createWindCompass(windDirection)
     selectNWGust.innerText = windGusts
+    selectWindDirection.innerText = getWindDirection(windDirection)
+    selectWindDirection1.innerText = getWindDirection(windDirection)
+    selectWindDirection2.innerText = getWindDirection(windDirection)
+    selectWindDegreeInsight.innerText = windDirection
+    selectWindGustsInsights.innerText = windGusts
+
+    // UV INDEX
     selectUVIndex.innerText = dailyUVIndexes[0]
+    selectUVIndexInsight.innerText = dailyUVIndexes[0]
     selectUVDescription.innerText = getUVDescription(dailyUVIndexes[0])
+    selectUVIndexDescriptionInsight.innerText = getUVDescription(dailyUVIndexes[0])
+    uvGauge.innerHTML = createUVGauge(dailyUVIndexes[0])
+    selectUVProtection.innerText = getUVProtection(dailyUVIndexes[0])
+
+    // PRECIPITATION
+    selectPrecipitation.innerText = dailyPrecipitation[0]
+    selectPrecipitationInsight.innerText = dailyPrecipitation[0]
+    selectPrecipitationChance.innerText = dailyPrecipitationProbability[0]
+    precipitationChart.innerHTML = createPrecipitationChart(hourlyTimes, hourlyPrecipitation, currentTimeIndex)
+    selectExpectedPrecipitationInsight.innerText = dailyPrecipitation[0].toFixed(1)
+    selectPrecipitationAdvice.innerText = getPrecipitationAdvice(hourlyPrecipitation, hourlyPrecipitationProbability, currentTimeIndex)
+
+    // PRESSURE
+    selectPrssure.innerText = pressure
+    selectPressureInsight.innerText = pressure
+    selectPressureInsight2.innerText = pressure
+    pressureChart.innerHTML = createPressureChart(hourlyPressure, currentTimeIndex)
+    selectPressureLevel.innerText = getPressureLevel(pressure)
+    selectPressureAdvice.innerText = getPressureAdvice(pressure)
+
+    // VISIBILITY
     selectVis.innerText = hourlyVis[0]
     selectVisDescription.innerText = getVisibilityDescription(hourlyVis[0])
-    selectPrecipitation.innerText = dailyPrecipitation[0]
-    selectPrssure.innerText = pressure
-    selectPrecipitationChance.innerText = dailyPrecipitationProbability[0]
-    selectNameHourly.innerText = cityName
-    selectNameDaily.innerText = cityName
-    selectWeatherDescription.innerText = getWeatherDescription(weatherCode)
-    selectWindDirection.innerText = getWindDirection(windDirection)
 
     // .innerText = 
 
@@ -513,7 +1001,6 @@ function renderValue() {
 // ------- TOAST ------- //
 let toastMessage
 
-// ------- TOAST ------- //
 function sendToast(message = "Updating weather...") {
 
     toastMessage = document.createElement("div")
