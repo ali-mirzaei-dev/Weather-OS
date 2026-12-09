@@ -23,10 +23,10 @@ maplibreGL({
 
 // ------- CONNECTING TO API STRUCTURE------- //
 let data
-async function getAPI(url) {
+async function getAPI(url, signal) {
 
     try {
-        let response = await fetch(url)
+        let response = await fetch(url, { signal })
         if (response.ok) {
             data = await response.json()
             console.log(data);
@@ -37,7 +37,9 @@ async function getAPI(url) {
         }
     }
     catch (error) {
-        console.error('Weather error:', error)
+        if (error.name === "AbortError") return
+
+        console.error("Weather error:", error)
     }
 }
 
@@ -46,6 +48,7 @@ let targetLat = ""
 let targetLong = ""
 const skeletonHolders = document.querySelectorAll(".skeleton")
 
+// ------- VALUES RESET ------- //
 function clearWeatherValues() {
     selectTime.innerText = ""
     selectName.innerText = ""
@@ -82,6 +85,7 @@ function clearWeatherValues() {
     dailyForecastList.innerHTML = ""
 }
 
+// ------- CLICKING ION MAP ENGINE ------- //
 map.on("click", function (event) {
     targetLat = event.latlng.lat
     targetLong = event.latlng.lng
@@ -98,7 +102,7 @@ map.on("click", function (event) {
 
     Promise.all([
         openMeteo(),
-        photon()
+        photonReverse()
     ]).then(() => {
         renderValue()
         skeletonHolders.forEach((val) => {
@@ -214,7 +218,8 @@ async function openMeteo() {
     elevation = data.elevation
 }
 
-async function photon() {
+// ------- FETCHING THE NAME BY COORDINATES ------- //
+async function photonReverse() {
     let tempApi = await getAPI(`https://photon.komoot.io/reverse?lat=${targetLat}&lon=${targetLong}`)
 
     cityName =
@@ -223,6 +228,35 @@ async function photon() {
         tempApi?.features?.[0]?.properties?.county ||
         "Unknown Location"
 }
+
+const testAPI = document.getElementById("testAPI")
+testAPI.addEventListener("click", () => {
+    // photonForward("tehran")
+})
+
+let dataForward
+let searchRequest = 0
+
+// ------- FETCHING THE COORDINATES BY NAME ------- //
+async function photonForward(sendName, currentRequestId) {
+
+    searchController = new AbortController()
+
+    let tempAPI = await getAPI(
+        `https://photon.komoot.io/api/?q=${encodeURIComponent(sendName)}&limit=5`,
+        searchController.signal
+    )
+
+    if (currentRequestId !== searchRequest) return false
+    if (!tempAPI) {
+        console.log("Photon request failed")
+        return false
+    }
+    dataForward = tempAPI
+
+    return true
+}
+
 
 // ------- WRITING THE CUSTOM DESCRIPTION FOR UV INDEX ------- //
 function getUVDescription(uvIndex) {
@@ -825,8 +859,6 @@ const pressureChart = document.getElementById("pressureChart")
 const selectPressureLevel = document.getElementById("selectPressureLevel")
 const selectPressureAdvice = document.getElementById("selectPressureAdvice")
 
-// const  = document.getElementById("")
-
 // ------- RENDERING THE VALUES ------- //
 function renderValue() {
     hourlyForecastList.innerHTML = ""
@@ -906,8 +938,6 @@ function renderValue() {
     selectVis.innerText = hourlyVis[0]
     selectVisDescription.innerText = getVisibilityDescription(hourlyVis[0])
 
-    // .innerText = 
-
     // ------- HOURLY GENERATOR
     for (let i = currentTimeIndex; i < currentTimeIndex + 12; i++) {
 
@@ -944,7 +974,6 @@ function renderValue() {
 
         hourlyForecastList.append(_li)
     }
-
 
     // ------- 7-DAY FORECAST GENERATOR
     let weekMin = Math.min(...dailyMinTemperatures)
@@ -994,8 +1023,6 @@ function renderValue() {
 
         dailyForecastList.append(_li2)
     }
-
-
 }
 
 // ------- TOAST ------- //
@@ -1069,4 +1096,98 @@ function sendToast(message = "Updating weather...") {
     })
 
     return toastMessage
+}
+
+// ------- SEARCH ENGINE ------- //
+const globalSearch = document.getElementById("globalSearch")
+const searchResults = document.getElementById('searchResults')
+let searchTimer
+let searchController
+
+globalSearch.addEventListener("input", async () => {
+
+    const searchValue = globalSearch.value
+
+    clearTimeout(searchTimer)
+    searchController?.abort()
+
+    searchRequest++
+
+    if (searchValue.trim().length < 3) {
+        searchResults.classList.add("hidden")
+        console.log("error1");
+
+        return
+    }
+
+    searchResults.innerHTML = ""
+    searchResults.classList.remove("hidden")
+
+    searchTimer = setTimeout(async () => {
+
+        let requestId = searchRequest
+
+        let isLatest = await photonForward(searchValue, requestId)
+
+        if (isLatest) {
+            if (dataForward) {
+                searchSuggestionList()
+            } else {
+                searchResults.classList.add("hidden")
+            }
+        }
+
+    }, 500)
+
+})
+
+function searchSuggestionList() {
+
+    searchResults.innerHTML = ""
+
+    if (!dataForward || !dataForward.features.length) {
+        searchResults.classList.add("hidden")
+        console.log("error2");
+
+        return
+    }
+
+
+    for (let i = 0; i < dataForward.features.length; i++) {
+
+        let _li2 = document.createElement("li")
+
+        _li2.className = " flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors duration-200 hover:bg-surface-hover"
+
+        _li2.innerHTML = `
+            <div class="grid size-9 shrink-0 place-items-center rounded-lg bg-background">
+                <svg class="size-4 text-primary" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+            </div>
+
+            <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-semibold text-text">
+                    ${dataForward.features[i].properties.name || dataForward.features[i].properties.city || "Unknown location"}
+                </p>
+                <p class="truncate text-xs text-text-secondary">
+                    ${[dataForward.features[i].properties.city, dataForward.features[i].properties.state, dataForward.features[i].properties.country]
+                .filter(Boolean)
+                .filter((value, index, array) => array.indexOf(value) === index)
+                .join(", ")}
+                </p>
+            </div>
+                    
+            <svg class="size-4 shrink-0 text-text-secondary" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>`
+
+        searchResults.append(_li2)
+
+    }
 }
