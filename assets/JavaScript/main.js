@@ -1158,6 +1158,15 @@ function searchSuggestionList() {
         let _li2 = document.createElement("li")
 
         _li2.className = " flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors duration-200 hover:bg-surface-hover"
+        _li2.dataset.lat = dataForward.features[0].geometry.coordinates[1]
+        _li2.dataset.long = dataForward.features[0].geometry.coordinates[0]
+        _li2.dataset.name =
+            dataForward.features[i].properties.name ||
+            dataForward.features[i].properties.city ||
+            "Unknown Location"
+        _li2.addEventListener("click", function () {
+            chooseCity(this)
+        })
 
         _li2.innerHTML = `
             <div class="grid size-9 shrink-0 place-items-center rounded-lg bg-background">
@@ -1190,4 +1199,34 @@ function searchSuggestionList() {
         searchResults.append(_li2)
 
     }
+}
+
+// ------- SELECTING A SUGGESTED CITY ------- //
+function chooseCity(element) {
+    targetLat = +element.getAttribute("data-lat")
+    targetLong = +element.getAttribute("data-long")
+    cityName = element.dataset.name
+
+    sendToast()
+    clearWeatherValues()
+
+    skeletonHolders.forEach((val) => {
+        if (!val.classList.contains("skeleton")) {
+            val.classList.add("skeleton")
+        }
+    })
+
+    Promise.all([
+        openMeteo(),
+    ]).then(() => {
+        renderValue()
+        skeletonHolders.forEach((val) => {
+            val.classList.remove("skeleton")
+        })
+        toastMessage.remove()
+        searchResults.classList.add("hidden")
+        globalSearch.value = ""
+    })
+
+
 }
