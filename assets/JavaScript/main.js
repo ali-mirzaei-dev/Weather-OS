@@ -1098,6 +1098,32 @@ function sendToast(message = "Updating weather...") {
     return toastMessage
 }
 
+let searchToast
+
+function showSearchToast() {
+    searchToast?.remove()
+
+    searchToast = document.createElement("div")
+
+    searchToast.className = " fixed top-6 left-1/2 -translate-x-1/2 z-[9999] w-64 rounded-xl border border-border bg-surface px-4 py-3 shadow-xl"
+
+
+    searchToast.innerHTML = `
+        <p class="mb-2 text-sm font-medium text-text" >Searching locations..</p>
+
+        <div class="h-1 overflow-hidden rounded-full bg-surface-hover">
+            <div class="search-progress h-full w-2/5 rounded-full bg-primary"></div>
+        </div>
+    `
+
+    document.body.append(searchToast)
+}
+
+function hideSearchToast() {
+    searchToast?.remove()
+    searchToast = null
+}
+
 // ------- SEARCH ENGINE ------- //
 const globalSearch = document.getElementById("globalSearch")
 const searchResults = document.getElementById('searchResults')
@@ -1110,16 +1136,15 @@ globalSearch.addEventListener("input", async () => {
 
     clearTimeout(searchTimer)
     searchController?.abort()
-
     searchRequest++
+    hideSearchToast()
 
     if (searchValue.trim().length < 3) {
         searchResults.classList.add("hidden")
-        console.log("error1");
-
         return
     }
 
+    showSearchToast()
     searchResults.innerHTML = ""
     searchResults.classList.remove("hidden")
 
@@ -1129,6 +1154,15 @@ globalSearch.addEventListener("input", async () => {
 
         let isLatest = await photonForward(searchValue, requestId)
 
+        if (requestId !== searchRequest) return
+
+        hideSearchToast()
+
+        if (isLatest && dataForward) {
+            searchSuggestionList()
+        } else {
+            searchResults.classList.add("hidden")
+        }
         if (isLatest) {
             if (dataForward) {
                 searchSuggestionList()
@@ -1169,13 +1203,13 @@ function searchSuggestionList() {
         })
 
         _li2.innerHTML = `
-            <div class="grid size-9 shrink-0 place-items-center rounded-lg bg-background">
-                <svg class="size-4 text-primary" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-                    <circle cx="12" cy="10" r="2.5"/>
-                </svg>
+            <div class="grid size-9 shrink-0 place-items-center rounded-lg bg-background" >
+            <svg class="size-4 text-primary" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+            </svg>
             </div>
 
             <div class="min-w-0 flex-1">
@@ -1216,13 +1250,15 @@ function chooseCity(element) {
         }
     })
 
-    Promise.all([
-        openMeteo(),
-    ]).then(() => {
+    openMeteo().then(() => {
+
         renderValue()
+
         skeletonHolders.forEach((val) => {
             val.classList.remove("skeleton")
         })
+
+        map.setView([targetLat, targetLong], 12)
         toastMessage.remove()
         searchResults.classList.add("hidden")
         globalSearch.value = ""

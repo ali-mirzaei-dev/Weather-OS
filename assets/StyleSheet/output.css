@@ -7,7 +7,6 @@
         "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono",
         Menlo, Consolas, monospace;
-    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-white: #fff;
     --spacing: 0.25rem;
     --container-md: 28rem;
@@ -34,7 +33,6 @@
     --radius-2xl: 1rem;
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --animate-spin: spin 1s linear infinite;
-    --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     --blur-sm: 8px;
     --blur-md: 12px;
     --default-transition-duration: 150ms;
@@ -43,7 +41,6 @@
     --default-mono-font-family: var(--font-mono);
     --color-primary: #C5E85A;
     --color-primary-hover: #B2D447;
-    --color-accent: #541F32;
     --color-background: #101312;
     --color-surface: #252B27;
     --color-surface-hover: #303832;
@@ -220,6 +217,9 @@
   .absolute {
     position: absolute;
   }
+  .fixed {
+    position: fixed;
+  }
   .relative {
     position: relative;
   }
@@ -244,6 +244,9 @@
   .top-3 {
     top: calc(var(--spacing) * 3);
   }
+  .top-6 {
+    top: calc(var(--spacing) * 6);
+  }
   .top-full {
     top: 100%;
   }
@@ -256,8 +259,17 @@
   .bottom-3 {
     bottom: calc(var(--spacing) * 3);
   }
+  .bottom-6 {
+    bottom: calc(var(--spacing) * 6);
+  }
   .left-0 {
     left: 0px;
+  }
+  .left-1 {
+    left: var(--spacing);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
   }
   .left-3 {
     left: calc(var(--spacing) * 3);
@@ -279,6 +291,9 @@
   }
   .z-\[1000\] {
     z-index: 1000;
+  }
+  .z-\[9999\] {
+    z-index: 9999;
   }
   .order-last {
     order: 9999;
@@ -312,6 +327,9 @@
   }
   .mt-auto {
     margin-top: auto;
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
   }
   .ml-1 {
     margin-left: var(--spacing);
@@ -438,27 +456,6 @@
   .h-85 {
     height: calc(var(--spacing) * 85);
   }
-  .h-\[6\%\] {
-    height: 6%;
-  }
-  .h-\[13\%\] {
-    height: 13%;
-  }
-  .h-\[21\%\] {
-    height: 21%;
-  }
-  .h-\[28\%\] {
-    height: 28%;
-  }
-  .h-\[50\%\] {
-    height: 50%;
-  }
-  .h-\[65\%\] {
-    height: 65%;
-  }
-  .h-\[94\%\] {
-    height: 94%;
-  }
   .h-full {
     height: 100%;
   }
@@ -470,6 +467,12 @@
   }
   .min-h-screen {
     min-height: 100vh;
+  }
+  .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+  .w-2\/5 {
+    width: calc(2 / 5 * 100%);
   }
   .w-3 {
     width: calc(var(--spacing) * 3);
@@ -512,6 +515,9 @@
   }
   .w-37\.5 {
     width: calc(var(--spacing) * 37.5);
+  }
+  .w-64 {
+    width: calc(var(--spacing) * 64);
   }
   .w-auto {
     width: auto;
@@ -747,9 +753,6 @@
       border-color: color-mix(in oklab, var(--color-border) 80%, transparent);
     }
   }
-  .border-text-secondary {
-    border-color: var(--color-text-secondary);
-  }
   .border-transparent {
     border-color: transparent;
   }
@@ -758,9 +761,6 @@
   }
   .bg-\[\#0B0E0C\] {
     background-color: #0B0E0C;
-  }
-  .bg-accent {
-    background-color: var(--color-accent);
   }
   .bg-background {
     background-color: var(--color-background);
@@ -817,12 +817,6 @@
     background-color: color-mix(in srgb, #C5E85A 60%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
-    }
-  }
-  .bg-primary\/70 {
-    background-color: color-mix(in srgb, #C5E85A 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-primary) 70%, transparent);
     }
   }
   .bg-primary\/80 {
@@ -1083,10 +1077,6 @@
   }
   .shadow-xl {
     --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .ring {
-    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .ring-2 {
@@ -1506,6 +1496,20 @@
 .scroll-x::-webkit-scrollbar-thumb:hover {
   background: var(--color-text-secondary);
 }
+@keyframes searchProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(150%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+.search-progress {
+  animation: searchProgress 1.2s ease-in-out infinite;
+}
 @property --tw-translate-x {
   syntax: "*";
   inherits: false;
@@ -1700,11 +1704,6 @@
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes pulse {
-  50% {
-    opacity: 0.5;
   }
 }
 @keyframes pulse-soft {
