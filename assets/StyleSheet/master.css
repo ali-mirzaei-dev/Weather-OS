@@ -125,6 +125,10 @@
     .metric-label {
         @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-text-secondary;
     }
+
+    .activeStyle {
+        @apply bg-primary/20! text-primary! border border-primary/30;
+    }
 }
 
 /* --------------------------------------------------------------------------

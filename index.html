@@ -97,52 +97,109 @@
                     <span>GLOBAL OVERVIEW · LIVE</span>
                 </div>
 
-                <!--=======#2-1-4 CONTROL PANEL =======-->
-                <div class="absolute right-3 top-3 z-10 flex flex-col gap-1 rounded-xl border border-border/80 bg-background/85 p-1.5 backdrop-blur-sm">
 
-                    <!-- zoom in -->
-                    <button type="button" class="icon-btn size-8">
-                        <svg class="icon size-3.5" viewBox="0 0 24 24">
-                            <path d="M5 12h14" />
-                            <path d="M12 5v14" />
-                        </svg>
-                    </button>
+<!--=======#2-1-4 CONTROL PANEL =======-->
+<div class="absolute right-3 top-3 z-10 flex flex-col gap-1.5 rounded-2xl border-2 border-white/30 bg-[#101312] p-2 shadow-[0_8px_30px_rgba(0,0,0,0.7)]">
 
-                    <!-- zoom out -->
-                    <button type="button" class="icon-btn size-8">
-                        <svg class="icon size-3.5" viewBox="0 0 24 24">
-                            <path d="M5 12h14" />
-                        </svg>
-                    </button>
-                    <span class="mx-1.5 h-px bg-border/80"></span>
+    <!-- zoom in -->
+    <button id="seslectZoomIn" type="button" class="icon-btn size-8">
+        <svg class="icon size-3.5" viewBox="0 0 24 24">
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+        </svg>
+    </button>
 
-                    <!-- reload -->
-                    <button type="button" class="icon-btn size-8">
-                        <svg class="icon size-3.5" viewBox="0 0 24 24">
-                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                            <path d="M3 3v5h5" />
-                        </svg>
-                    </button>
+    <!-- zoom out -->
+    <button id="seslectZoomOut" type="button" class="icon-btn size-8">
+        <svg class="icon size-3.5" viewBox="0 0 24 24">
+            <path d="M5 12h14" />
+        </svg>
+    </button>
 
-                    <!-- mode -->
-                    <button type="button" class="icon-btn size-8">
-                        <svg class="icon size-3.5" viewBox="0 0 24 24">
-                            <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-                            <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-                            <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
-                        </svg>
-                    </button>
-                </div>
+    <span class="mx-1.5 h-px bg-white/20"></span>
 
-                <!-- Legend -->
-                <div class="absolute bottom-3 left-3 z-10 rounded-xl border border-border/80 bg-background/85 px-3 py-2.5 backdrop-blur-sm">
-                    <p class="font-mono text-[9px] font-semibold tracking-[0.22em] text-text-secondary">LEGEND</p>
-                    <ul class="mt-2 space-y-1.5 text-[11px] text-text-secondary">
-                        <li class="flex items-center gap-2">
-                            <span class="size-2 rounded-full bg-primary"></span>Selected location
-                        </li>
-                    </ul>
-                </div>
+    <!-- map style -->
+    <div class="relative">
+
+        <button
+            id="switchMode"
+            type="button"
+            class="icon-btn size-8"
+            aria-expanded="false"
+            aria-label="Change map style"
+        >
+            <svg class="icon size-3.5" viewBox="0 0 24 24">
+                <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+                <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+            </svg>
+        </button>
+
+        <!-- Map style popup -->
+        <div
+            id="mapStylePopup"
+            class="absolute right-0 top-full z-[1000] mt-3 hidden w-64 rounded-2xl border-2 border-white/20 bg-[#1C231F] p-3 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
+        >
+
+            <p class="px-3 pb-3 pt-2 text-[11px] font-bold tracking-[0.2em] text-text-secondary">
+                MAP APPEARANCE
+            </p>
+
+            <!-- Light -->
+            <button
+                type="button"
+                data-style="positron"
+                class="activeStyle map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 hover:bg-white/10"
+            >
+                <span>Light</span>
+                <span class="style-check">✓</span>
+            </button>
+
+            <!-- Dark -->
+            <button
+                type="button"
+                data-style="dark"
+                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
+            >
+                <span>Dark</span>
+                <span class="style-check hidden">✓</span>
+            </button>
+
+            <!-- Fiord -->
+            <button
+                type="button"
+                data-style="fiord"
+                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
+            >
+                <span>Fiord</span>
+                <span class="style-check hidden">✓</span>
+            </button>
+
+            <!-- Bright -->
+            <button
+                type="button"
+                data-style="bright"
+                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
+            >
+                <span>Bright</span>
+                <span class="style-check hidden">✓</span>
+            </button>
+
+            <!-- Liberty -->
+            <button
+                type="button"
+                data-style="liberty"
+                class="map-style-option flex w-full items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-all duration-200 hover:bg-white/10 hover:text-text"
+            >
+                <span>Liberty</span>
+                <span class="style-check hidden">✓</span>
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
 
             </div>
 

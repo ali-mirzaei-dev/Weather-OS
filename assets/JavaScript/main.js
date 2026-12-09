@@ -44,14 +44,44 @@ let selectedMarker = L.marker([35.69, 51.39], {
 }).addTo(map)
 
 // ------- MAP STYLE ------- //
-maplibreGL({
+const mapStyleLayer = maplibreGL({
     style: 'https://tiles.openfreemap.org/styles/positron'
-
-    // Dark: https://tiles.openfreemap.org/styles/dark
-    // Light: https://tiles.openfreemap.org/styles/positron
-
-
 }).addTo(map)
+
+const mapLibreMap = mapStyleLayer.getMaplibreMap()
+
+// ------- SWITCHING MAP STYLE ------- //
+const switchModeMenu = document.getElementById('switchMode')
+const mapStylePopup = document.getElementById('mapStylePopup')
+const mapStyleButtons = document.querySelectorAll(".map-style-option")
+const styleCheck = document.querySelectorAll("style-check")
+
+mapStyleButtons.forEach((val) => {
+
+    val.addEventListener("click", function () {
+
+        mapStyleButtons.forEach((btn) => {
+            btn.classList.remove("activeStyle")
+            btn.children[0].classList.add("hidden")
+        })
+
+        let tempMode = val.getAttribute("data-style")
+        mapLibreMap.setStyle(
+            `https://tiles.openfreemap.org/styles/${tempMode}`
+        )
+
+        val.classList.add("activeStyle")
+        val.children[0].classList.remove("hidden")
+
+        mapStylePopup.classList.add("hidden")
+    })
+})
+
+switchModeMenu.addEventListener("click", () => {
+    mapStylePopup.classList.remove("hidden")
+})
+
+
 
 // ------- CONNECTING TO API STRUCTURE------- //
 let data
@@ -76,10 +106,7 @@ async function getAPI(url, signal) {
     }
 }
 
-// ------- SELECTING A LOCATION BY CLICKING ON THE MAP ------- //
-let targetLat = ""
-let targetLong = ""
-const skeletonHolders = document.querySelectorAll(".skeleton")
+
 
 // ------- VALUES RESET ------- //
 function clearWeatherValues() {
@@ -118,7 +145,10 @@ function clearWeatherValues() {
     dailyForecastList.innerHTML = ""
 }
 
-// ------- CLICKING ION MAP ENGINE ------- //
+// ------- CLICKING ON MAP ENGINE ------- //
+let targetLat = ""
+let targetLong = ""
+const skeletonHolders = document.querySelectorAll(".skeleton")
 map.on("click", function (event) {
     targetLat = event.latlng.lat
     targetLong = event.latlng.lng
@@ -1071,7 +1101,7 @@ function renderValue() {
     }
 }
 
-// ------- TOAST ------- //
+// ------- MAP TOAST ------- //
 let toastMessage
 
 function sendToast(message = "Updating weather...") {
@@ -1144,6 +1174,7 @@ function sendToast(message = "Updating weather...") {
     return toastMessage
 }
 
+// ------- SEARCH TOAST ------- //
 let searchToast
 
 function showSearchToast() {
@@ -1221,6 +1252,7 @@ globalSearch.addEventListener("input", async () => {
 
 })
 
+// ------- SUGGESTION LIST GENERATOR ------- //
 function searchSuggestionList() {
 
     searchResults.innerHTML = ""
@@ -1304,7 +1336,7 @@ function chooseCity(element) {
                 duration: 1.5,
                 easeLinearity: 0.25
             })
-            
+
             selectedMarker.setLatLng([targetLat, targetLong])
 
             searchResults.classList.add("hidden")
