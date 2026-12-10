@@ -15,6 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/StyleSheet/output.css">
+    <link rel="stylesheet" href="assets/Font/FontSocials/style.css">
 </head>
 
 <body class="min-h-screen overflow-x-clip bg-background font-sans text-text antialiased">
@@ -747,17 +748,63 @@
 
     <!--==================# FOOTER ==================-->
     <!--==================================================-->
-    <footer class="border-t border-border/60">
-        <div class="mx-auto flex max-w-[1600px] flex-col gap-1.5 px-4 py-4 text-[11px] text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p>
-                <span class="font-semibold tracking-wide text-text">WEATHER OS</span>
-                — premium weather intelligence · design prototype
-            </p>
-            <p class="font-mono text-[10px] tracking-wide">
-                STATIC PROTOTYPE · DATA: OPEN-METEO (PLANNED) · MAP: LEAFLET + OPENFREEMAP (PLANNED)
-            </p>
+
+    <footer class="border-t border-border/70 bg-background px-5 py-6 sm:px-8">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
+
+
+            <!-- Profile -->
+            <div class="flex items-center gap-5">
+                <img
+                    src="./assets/images/Avatar2.webp"
+                    alt="Ali Mirzaei"
+                    class="size-24 rounded-2xl border-2 border-primary/40 object-cover shadow-lg sm:size-28"
+                    loading="lazy">
+
+                <div>
+                    <h3 class="text-xl font-semibold tracking-wide text-text sm:text-2xl">
+                        Ali Mirzaei
+                    </h3>
+
+                    <p class="mt-2 text-sm font-medium text-primary">
+                        &lt;Frontend Developer/&gt;
+                    </p>
+
+                    <p class="mt-2 text-xs text-text-secondary">
+                        Building experiences for the web.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-3">
+
+                <a title="GitHub" aria-label="GitHub" href="https://github.com/ali-mirzaei-dev" target="_blank" rel="noopener noreferrer" class="footer-social">
+                    <i class="icon"></i>
+                </a>
+
+                <a title="Gmail" aria-label="Gmail" href="mailto:ali.mirzaei.kt@gmail.com" class="footer-social">
+                    <i class="icon"></i>
+                </a>
+
+                <a title="LinkedIn" aria-label="LinkedIn" href="https://www.linkedin.com/in/ali-mirzaei-dev/" target="_blank" rel="noopener noreferrer" class="footer-social">
+                    <i class="icon"></i>
+                </a>
+
+                <a title="Instagram" aria-label="Instagram" href="https://instagram.com/ali.mirzaei.dev" target="_blank" rel="noopener noreferrer" class="footer-social">
+                    <i class="icon"></i>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mx-auto mt-6 max-w-7xl border-t border-border/50 pt-4 text-center">
+            <p class="text-[11px] tracking-wide text-text-secondary">© 2026 Ali Mirzaei. Built with passion.</p>
         </div>
     </footer>
+
 
 </body>
 <script type="module" src="assets/JavaScript/main.js"></script>

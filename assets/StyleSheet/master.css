@@ -132,6 +132,20 @@
     .activeStyle {
         @apply bg-primary/20! text-primary! border border-primary/30;
     }
+
+
+.footer-social {
+    @apply flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-text-secondary transition-all duration-300;
+}
+
+.footer-social:hover {
+    @apply border-primary/50 bg-primary/10 text-primary -translate-y-1;
+}
+
+.footer-social .icon {
+    @apply text-lg not-italic;
+}
+
 }
 
 /* --------------------------------------------------------------------------
