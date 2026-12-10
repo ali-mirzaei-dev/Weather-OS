@@ -1358,44 +1358,44 @@ function chooseCity(element) {
 }
 
 // ------- ON LOAD DATA ------- //
-// async function loadInitialWeather() {
+async function loadInitialWeather() {
 
-//     targetLat = 35.667652
-//     targetLong = 51.403595
-//     map.flyTo([targetLat, targetLong], 10, {
-//         duration: 3,
-//         easeLinearity: 0.25
-//     })
+    targetLat = 35.667652
+    targetLong = 51.403595
+    map.flyTo([targetLat, targetLong], 10, {
+        duration: 3,
+        easeLinearity: 0.25
+    })
 
 
-//     skeletonHolders.forEach((val) => {
-//         val.classList.add("skeleton")
-//     })
+    skeletonHolders.forEach((val) => {
+        val.classList.add("skeleton")
+    })
 
-//     try {
+    try {
 
-//         await Promise.all([
-//             openMeteo(),
-//             cityName = "Tehran"
+        await Promise.all([
+            openMeteo(),
+            cityName = "Tehran"
 
-//         ])
+        ])
 
-//         renderValue()
+        renderValue()
 
-//     } catch (error) {
+    } catch (error) {
 
-//         console.error("Initial weather loading failed:", error)
+        console.error("Initial weather loading failed:", error)
 
-//     } finally {
+    } finally {
 
-//         skeletonHolders.forEach((val) => {
-//             val.classList.remove("skeleton")
-//         })
+        skeletonHolders.forEach((val) => {
+            val.classList.remove("skeleton")
+        })
 
-//     }
-// }
+    }
+}
 
-// loadInitialWeather()
+loadInitialWeather()
 
 // ------- WEATHER SCENE ------- //
 function updateWeatherScene(code, isDay) {
