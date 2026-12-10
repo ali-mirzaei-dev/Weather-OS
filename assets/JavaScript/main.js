@@ -1457,3 +1457,33 @@ function updateWeatherScene(code, isDay) {
 
     sceneDescription.textContent = description
 }
+
+// ------- UPDATING LIVE TIME FOR USER ------- //
+const localDate = document.getElementById("localDate")
+const localTime = document.getElementById("localTime")
+const localTimezone = document.getElementById("localTimezone")
+
+function updateLocalClock() {
+    const now = new Date()
+
+    localDate.textContent = now.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric"
+    }).toUpperCase()
+
+    localTime.textContent = now.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    })
+
+    const timezone = Intl.DateTimeFormat("en", {
+        timeZoneName: "short"
+    }).formatToParts(now)
+
+    localTimezone.textContent = timezone.find(part => part.type === "timeZoneName").value
+}
+
+updateLocalClock()
+setInterval(updateLocalClock, 1000)
