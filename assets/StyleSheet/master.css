@@ -1,17 +1,6 @@
-/* ==========================================================================
-   WEATHER OS — Design System
-   Tailwind CSS v4 · dark-mode only · zero JavaScript
-   --------------------------------------------------------------------------
-   Build:  npx @tailwindcss/cli -i style.css -o build.css
-   ========================================================================== */
-
 @import "tailwindcss";
 
-/* --------------------------------------------------------------------------
-   Design tokens
-   -------------------------------------------------------------------------- */
 @theme {
-    /* Core brand palette */
     --color-primary: #C5E85A;
     --color-primary-hover: #B2D447;
     --color-accent: #541F32;
@@ -24,33 +13,45 @@
     --color-text-white: #ffffff;
     --color-border: #3A423B;
 
-    /* Typography */
     --font-sans: "Inter", "DM Sans", ui-sans-serif, system-ui, -apple-system,
         "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono",
         Menlo, Consolas, monospace;
 
-    /* Motion tokens (utilities: animate-pulse-ring / animate-pulse-alert /
-       animate-pulse-soft) */
     --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     --animate-pulse-alert: pulse-ring 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
 
     @keyframes pulse-ring {
-        0%   { transform: scale(0.85); opacity: 0.55; }
-        70%  { transform: scale(2.7);  opacity: 0; }
-        100% { transform: scale(2.7);  opacity: 0; }
+        0% {
+            transform: scale(0.85);
+            opacity: 0.55;
+        }
+
+        70% {
+            transform: scale(2.7);
+            opacity: 0;
+        }
+
+        100% {
+            transform: scale(2.7);
+            opacity: 0;
+        }
     }
 
     @keyframes pulse-soft {
-        0%, 100% { opacity: 1; }
-        50%      { opacity: 0.35; }
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.35;
+        }
     }
 }
 
-/* --------------------------------------------------------------------------
-   Base
-   -------------------------------------------------------------------------- */
 @layer base {
     html {
         color-scheme: dark;
@@ -83,6 +84,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         *,
         *::before,
         *::after {
@@ -93,33 +95,19 @@
     }
 }
 
-/* --------------------------------------------------------------------------
-   Reusable component classes
-   -------------------------------------------------------------------------- */
 @layer components {
-    /* Square icon button (nav, map controls) */
+
     .icon-btn {
-        @apply inline-flex items-center justify-center gap-1.5 rounded-lg p-2
-            text-text-secondary transition-colors duration-200
-            hover:bg-surface-hover hover:text-text
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50;
+        @apply inline-flex items-center justify-center gap-1.5 rounded-lg p-2 text-text-secondary transition-colors duration-200 hover:bg-surface-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50;
     }
 
-    /* Small monospace metadata chip */
     .chip {
-        @apply inline-flex items-center gap-1.5 rounded-md border border-border/80
-            bg-background/60 px-2 py-1 font-mono text-[10px] font-medium
-            tracking-[0.08em] text-text-secondary;
+        @apply inline-flex items-center gap-1.5 rounded-md border border-border/80 bg-background/60 px-2 py-1 font-mono text-[10px] font-medium tracking-[0.08em] text-text-secondary;
     }
 
-    /* Standard panel / card */
     .card {
         @apply rounded-2xl border border-border/70 bg-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.03)];
     }
-    /* .card {
-        @apply rounded-2xl border border-border/70 bg-surface
-            shadow-[inset_0_1px_0_rgba(255,255,255,0.03)];
-    } */
 
     .section-title {
         @apply text-[15px] font-semibold tracking-tight text-text;
@@ -134,23 +122,20 @@
     }
 
 
-.footer-social {
-    @apply flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-text-secondary transition-all duration-300;
+    .footer-social {
+        @apply flex size-10 items-center justify-center rounded-xl border border-border bg-surface text-text-secondary transition-all duration-300;
+    }
+
+    .footer-social:hover {
+        @apply border-primary/50 bg-primary/10 text-primary -translate-y-1;
+    }
+
+    .footer-social .icon {
+        @apply text-lg not-italic;
+    }
+
 }
 
-.footer-social:hover {
-    @apply border-primary/50 bg-primary/10 text-primary -translate-y-1;
-}
-
-.footer-social .icon {
-    @apply text-lg not-italic;
-}
-
-}
-
-/* --------------------------------------------------------------------------
-   World map visualization (static layer, replaced by Leaflet at integration)
-   -------------------------------------------------------------------------- */
 .map-svg {
     display: block;
     width: 100%;
@@ -162,11 +147,7 @@
 }
 
 .map-vignette {
-    background: radial-gradient(
-        115% 95% at 50% 42%,
-        transparent 52%,
-        rgba(7, 9, 8, 0.55) 100%
-    );
+    background: radial-gradient(115% 95% at 50% 42%, transparent 52%, rgba(7, 9, 8, 0.55) 100%);
 }
 
 .land-dots {
@@ -174,11 +155,15 @@
 }
 
 @keyframes dots-in {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
-/* SVG markers */
 .marker {
     cursor: pointer;
 }
@@ -189,16 +174,13 @@
 }
 
 @media (max-width: 640px) {
-    /* De-clutter the map on small screens */
+
     .marker--secondary .marker-chip,
     .map-svg .connection-arcs {
         display: none;
     }
 }
 
-/* --------------------------------------------------------------------------
-   Loading skeletons
-   -------------------------------------------------------------------------- */
 .skeleton {
     position: relative;
     overflow: hidden;
@@ -211,29 +193,25 @@
     position: absolute;
     inset: 0;
     transform: translateX(-100%);
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(217, 222, 213, 0.08),
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(217, 222, 213, 0.08), transparent);
     animation: shimmer 1.8s ease-in-out infinite;
 }
 
 @keyframes shimmer {
-    to { transform: translateX(100%); }
+    to {
+        transform: translateX(100%);
+    }
 }
 
-/* --------------------------------------------------------------------------
-   Micro-chart animations (bars, gauges — pathLength="100" based)
-   -------------------------------------------------------------------------- */
 .bar-grow {
     transform-origin: bottom;
     animation: bar-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes bar-grow {
-    from { transform: scaleY(0); }
+    from {
+        transform: scaleY(0);
+    }
 }
 
 .draw-chart {
@@ -241,12 +219,11 @@
 }
 
 @keyframes draw-chart {
-    from { stroke-dasharray: 0 100; }
+    from {
+        stroke-dasharray: 0 100;
+    }
 }
 
-/* --------------------------------------------------------------------------
-   Horizontal scroller (hourly forecast on small screens)
-   -------------------------------------------------------------------------- */
 .scroll-x {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
@@ -328,9 +305,6 @@
     }
 }
 
-
-/* ===== WEATHER MOTION SCENE ===== */
-
 .weather-scene {
     background: #101D20;
     isolation: isolate;
@@ -342,8 +316,6 @@
     height: auto;
 }
 
-/* Hide weather elements by default */
-
 .scene-sun,
 .scene-moon,
 .scene-cloud,
@@ -353,8 +325,6 @@
 .scene-fog {
     display: none;
 }
-
-/* DAY AND NIGHT */
 
 .weather-scene.day {
     --sky-top: #397C99;
@@ -386,8 +356,6 @@
     transition: opacity 1.5s ease;
 }
 
-/* SUN AND MOON VISIBILITY */
-
 .weather-scene.day .scene-sun {
     display: block;
 }
@@ -399,8 +367,6 @@
 .weather-scene.night .moon-glow {
     animation: moon-glow 3s ease-in-out infinite;
 }
-
-/* CLEAR */
 
 .scene-clear.day .scene-sun {
     display: block;
@@ -419,8 +385,6 @@
     animation: sun-rotate 24s linear infinite;
 }
 
-/* PARTLY CLOUDY */
-
 .scene-partly.day .scene-sun {
     display: block;
 }
@@ -434,14 +398,10 @@
     animation: cloud-float 5s ease-in-out infinite;
 }
 
-/* CLOUDY */
-
 .scene-cloudy .scene-cloud {
     display: block;
     animation: cloud-float 6s ease-in-out infinite;
 }
-
-/* RAIN */
 
 .scene-rainy .scene-cloud,
 .scene-rainy .scene-rain {
@@ -476,8 +436,6 @@
     animation-delay: 0.5s;
 }
 
-/* SNOW */
-
 .scene-snowy .scene-cloud,
 .scene-snowy .scene-snow {
     display: block;
@@ -507,8 +465,6 @@
     animation-delay: 1.8s;
 }
 
-/* THUNDERSTORM */
-
 .scene-stormy .scene-cloud,
 .scene-stormy .scene-rain,
 .scene-stormy .scene-lightning {
@@ -518,8 +474,6 @@
 .scene-stormy .scene-lightning {
     animation: lightning-flash 3s ease-in-out infinite;
 }
-
-/* FOG */
 
 .scene-foggy .scene-cloud,
 .scene-foggy .scene-fog {
@@ -538,10 +492,10 @@
     animation-delay: 2s;
 }
 
-/* ANIMATION KEYFRAMES */
-
 @keyframes sun-glow {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.12;
         transform: scale(1);
     }
@@ -559,7 +513,9 @@
 }
 
 @keyframes cloud-float {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateX(0);
     }
 
@@ -601,11 +557,16 @@
 }
 
 @keyframes lightning-flash {
-    0%, 45%, 48%, 100% {
+
+    0%,
+    45%,
+    48%,
+    100% {
         opacity: 0;
     }
 
-    46%, 47% {
+    46%,
+    47% {
         opacity: 1;
     }
 
@@ -627,7 +588,9 @@
 }
 
 @keyframes moon-glow {
-    0%, 100% {
+
+    0%,
+    100% {
         opacity: 0.10;
     }
 
@@ -636,9 +599,8 @@
     }
 }
 
-/* REDUCED MOTION */
-
 @media (prefers-reduced-motion: reduce) {
+
     .weather-scene *,
     .weather-scene *::before,
     .weather-scene *::after {
@@ -646,4 +608,3 @@
         animation-iteration-count: 1 !important;
     }
 }
-

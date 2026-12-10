@@ -45,7 +45,6 @@
                     </span>
                 </span>
             </a>
-
             <span class="hidden h-6 w-px bg-border/70 xl:block"></span>
 
             <!--==================#1-2 SEARCH ==================-->
@@ -58,11 +57,10 @@
                     </svg>
                     <input id="globalSearch" type="search" name="q" autocomplete="off" placeholder="Search cities, countries..." class="h-10 w-full rounded-lg border border-border bg-surface pl-10 pr-14 text-[16px] text-text placeholder:text-text-secondary/80 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm">
 
-                    <!--=======#-- SUGGESTION DROPDOWN =======-->
+                    <!-- SUGGESTION DROPDOWN -->
                     <ul id="searchResults" class="absolute left-0 right-0 top-full z-50 mt-2 hidden overflow-hidden rounded-xl border border-border bg-surface shadow-xl"></ul>
                 </div>
             </form>
-
             <span class="hidden h-6 w-px bg-border/70 lg:block"></span>
 
             <!--==================#1-3 LIVE TIME ==================-->
@@ -129,40 +127,31 @@
 
                         <!-- Map style popup -->
                         <div id="mapStylePopup" class="absolute right-0 top-full z-1000 mt-2 hidden w-52 rounded-xl border border-border bg-surface p-2 shadow-2xl">
-
                             <p class="px-3 py-2 text-[10px] font-bold tracking-widest text-text-secondary">MAP STYLE</p>
-
                             <button type="button" data-style="positron" class="activeStyle map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
                                 Light
                                 <span class="style-check ">✓</span>
                             </button>
-
                             <button type="button" data-style="dark" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
                                 Dark
                                 <span class="style-check hidden">✓</span>
                             </button>
-
                             <button type="button" data-style="fiord" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
                                 Fiord
                                 <span class="style-check hidden">✓</span>
                             </button>
-
                             <button type="button" data-style="bright" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
                                 Bright
                                 <span class="style-check hidden">✓</span>
                             </button>
-
                             <button type="button" data-style="liberty" class="map-style-option flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-surface-hover">
                                 Liberty
                                 <span class="style-check hidden">✓</span>
                             </button>
-
                         </div>
                     </div>
                 </div>
-
             </div>
-
 
             <!--==================#2-2 HERO ==================-->
             <aside class="card flex min-w-0 flex-col overflow-hidden" data-location="berlin" data-lat="52.52" data-lon="13.40">
@@ -198,12 +187,10 @@
                         <p class="mt-1 font-mono text-[10.5px] tracking-wider text-text-secondary skeleton">
                             <span id="selectLat"></span>° N · <span id="selectLong"></span>° E · <span id="selectElevation"></span> M
                         </p>
-
                         <div class="mt-3 flex items-end gap-1 skeleton">
                             <span id="selectTemperature" class="text-[50px] font-extralight leading-[0.9] tracking-tighter tabular-nums"></span>
                             <span class="pb-1 text-[28px] font-extralight leading-none text-text-secondary">°C</span>
                         </div>
-
                         <p id="selectWeatherDescription" class="mt-3 flex items-center gap-2 text-[15px] font-medium">
                             <svg id="selectWeatherIcon" class="icon size-4.5 text-primary" viewBox="0 0 24 24">
                                 <path d="M12 2v2" />
@@ -214,7 +201,6 @@
                                 <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" />
                             </svg>
                         </p>
-
                         <div class="mt-3 flex flex-wrap gap-1.5">
                             <span class="chip skeleton">
                                 <svg class="icon size-3 text-primary" viewBox="0 0 24 24">
@@ -249,7 +235,7 @@
                     </svg>
                 </div>
 
-                <!-- Metric grid -->
+                <!--=======#2-2-3 METRIC GRID =======-->
                 <div class="grid grid-cols-2 gap-px border-t border-border/60 bg-border/40 sm:grid-cols-3">
                     <div class="bg-surface px-4 py-3 skeleton" data-metric="humidity">
                         <p class="flex items-center gap-1.5">
@@ -262,7 +248,6 @@
                         <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectHumidity"></span>%</p>
                         <p class="mt-0.5 text-[11px] text-text-secondary">Dew point <span id="selectDew"></span>°</p>
                     </div>
-
                     <div class="bg-surface px-4 py-3 skeleton" data-metric="wind">
                         <p class="flex items-center gap-1.5">
                             <svg class="icon size-3.5 text-text-secondary" viewBox="0 0 24 24">
@@ -275,7 +260,6 @@
                         <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectWindSpeed"></span> km/h</p>
                         <p class="mt-0.5 text-[11px] text-text-secondary"><span id="selectWindDirection"></span> · Gusts <span id="selectNWGust"></span></p>
                     </div>
-
                     <div class="bg-surface px-4 py-3 skeleton" data-metric="uv">
                         <p class="flex items-center gap-1.5">
                             <svg class="icon size-3.5 text-text-secondary" viewBox="0 0 24 24">
@@ -294,7 +278,6 @@
                         <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectUVIndex"></span></p>
                         <p class="mt-0.5 text-[11px] text-text-secondary"><span id="selectUVDescription"></span></p>
                     </div>
-
                     <div class="bg-surface px-4 py-3 skeleton" data-metric="visibility">
                         <p class="flex items-center gap-1.5">
                             <svg class="icon size-3.5 text-text-secondary" viewBox="0 0 24 24">
@@ -306,7 +289,6 @@
                         <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectVis"></span> m</p>
                         <p id="selectVisDescription" class="mt-0.5 text-[11px] text-text-secondary"></p>
                     </div>
-
                     <div class="bg-surface px-4 py-3 skeleton" data-metric="pressure">
                         <p class="flex items-center gap-1.5">
                             <svg class="icon size-3.5 text-text-secondary" viewBox="0 0 24 24">
@@ -318,7 +300,6 @@
                         <p class="mt-1.5 text-[15px] font-semibold tabular-nums"><span id="selectPrssure"></span> hPa</p>
                         <p class="mt-0.5 text-[11px] text-text-secondary">Steady</p>
                     </div>
-
                     <div class="bg-surface px-4 py-3 skeleton" data-metric="precipitation">
                         <p class="flex items-center gap-1.5">
                             <svg class="icon size-3.5 text-text-secondary" viewBox="0 0 24 24">
@@ -333,28 +314,20 @@
                     </div>
                 </div>
 
-
-                <!-- Weather Motion Scene -->
+                <!--=======#2-2-4 WEATHER SCENE =======-->
                 <div class="weather-scene-wrapper mt-auto border-t border-border/60 px-5 py-5">
-
                     <div class="mb-4 flex items-center justify-between">
                         <div>
                             <p class="metric-label">WEATHER MOTION</p>
-                            <p id="sceneDescription" class="mt-1 text-xs text-text-secondary">
-                                Current conditions
-                            </p>
+                            <p id="sceneDescription" class="mt-1 text-xs text-text-secondary">Current conditions</p>
                         </div>
-
                         <span class="flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-primary">
                             <span class="size-1.5 animate-pulse rounded-full bg-primary"></span>
                             LIVE
                         </span>
                     </div>
-
                     <div id="weatherScene" class="weather-scene relative overflow-hidden rounded-2xl border border-white/10">
-
                         <svg class="weather-art" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img">
-
                             <defs>
                                 <linearGradient id="sceneSky" x1="0" y1="0" x2="0" y2="1">
                                     <stop class="sky-top" offset="0%" stop-color="#263A3A" />
@@ -372,10 +345,8 @@
                                 </linearGradient>
                             </defs>
 
-                            <!-- Sky -->
                             <rect width="320" height="170" fill="url(#sceneSky)" />
 
-                            <!-- Background stars -->
                             <g class="scene-stars" fill="#D9DED5">
                                 <circle cx="42" cy="30" r="1.2" />
                                 <circle cx="92" cy="52" r="1" />
@@ -384,45 +355,23 @@
                                 <circle cx="180" cy="20" r="1" />
                             </g>
 
-                            <!-- Sun -->
                             <g class="scene-sun">
                                 <circle class="sun-glow" cx="160" cy="72" r="34" fill="url(#sunGradient)" opacity=".25" />
                                 <g class="sun-rays" stroke="#F6D879" stroke-width="2" stroke-linecap="round">
-                                    <path d="M160 25V34 M160 110V119 M113 72H122 M198 72H207
-                 M127 39L134 46 M186 98L193 105 M127 105L134 98 M186 46L193 39" />
+                                    <path d="M160 25V34 M160 110V119 M113 72H122 M198 72H207 M127 39L134 46 M186 98L193 105 M127 105L134 98 M186 46L193 39" />
                                 </g>
                                 <circle cx="160" cy="72" r="19" fill="url(#sunGradient)" />
                             </g>
 
-                            <!-- Moon -->
                             <g class="scene-moon">
                                 <circle class="moon-glow" cx="160" cy="72" r="30" fill="#D9DED5" opacity=".12" />
-                                <path d="M169 48
-             C151 48 140 64 145 81
-             C150 98 169 104 183 93
-             C168 94 156 82 157 68
-             C158 58 162 52 169 48Z"
-                                    fill="#D9DED5" />
+                                <path d="M169 48 C151 48 140 64 145 81 C150 98 169 104 183 93 C168 94 156 82 157 68 C158 58 162 52 169 48Z" fill="#D9DED5" />
                             </g>
 
-                            <!-- Main cloud -->
                             <g class="scene-cloud">
-                                <path
-                                    d="M92 111
-                    C78 111 70 101 70 90
-                    C70 78 80 69 93 69
-                    C98 49 116 39 135 43
-                    C151 46 161 58 164 72
-                    C181 65 200 76 201 93
-                    C214 95 223 103 223 114
-                    C223 126 213 133 199 133
-                    H94
-                    C79 133 72 125 72 116
-                    C72 113 73 111 75 109Z"
-                                    fill="url(#cloudGradient)" />
+                                <path d="M92 111 C78 111 70 101 70 90 C70 78 80 69 93 69 C98 49 116 39 135 43 C151 46 161 58 164 72 C181 65 200 76 201 93 C214 95 223 103 223 114 C223 126 213 133 199 133 H94 C79 133 72 125 72 116 C72 113 73 111 75 109Z" fill="url(#cloudGradient)" />
                             </g>
 
-                            <!-- Rain -->
                             <g class="scene-rain" stroke="#8DD5E8" stroke-width="2.5" stroke-linecap="round">
                                 <path class="rain-drop drop-one" d="M105 143l-5 12" />
                                 <path class="rain-drop drop-two" d="M140 143l-5 12" />
@@ -432,7 +381,6 @@
                                 <path class="rain-drop drop-six" d="M190 125l-5 12" />
                             </g>
 
-                            <!-- Snow -->
                             <g class="scene-snow" fill="#D9F2F5">
                                 <circle class="snowflake snow-one" cx="105" cy="145" r="3" />
                                 <circle class="snowflake snow-two" cx="140" cy="140" r="2.5" />
@@ -442,7 +390,6 @@
                                 <circle class="snowflake snow-six" cx="195" cy="120" r="2" />
                             </g>
 
-                            <!-- Lightning -->
                             <g class="scene-lightning">
                                 <path d="M168 113l-13 22h12l-5 20 24-29h-13l8-13z"
                                     fill="#C5E85A"
@@ -451,25 +398,19 @@
                                     stroke-linejoin="round" />
                             </g>
 
-                            <!-- Fog -->
                             <g class="scene-fog" fill="none" stroke="#D9DED5" stroke-width="5" stroke-linecap="round">
                                 <path class="fog-line fog-one" d="M65 112h190" />
                                 <path class="fog-line fog-two" d="M85 128h150" />
                                 <path class="fog-line fog-three" d="M55 144h210" />
                             </g>
 
-                            <!-- Ground glow -->
                             <ellipse cx="160" cy="166" rx="115" ry="12" fill="#C5E85A" opacity=".06" />
 
                         </svg>
 
-                        <div class="absolute bottom-3 left-4 text-[10px] font-medium tracking-widest text-white/50">
-                            WEATHER OS
-                        </div>
-
+                        <span class="absolute bottom-3 left-4 text-[10px] font-medium tracking-widest text-white/50">WEATHER OS</span>
                     </div>
                 </div>
-
             </aside>
         </section>
 
@@ -496,9 +437,7 @@
                 <h2 class="section-title">7-Day Forecast</h2>
                 <p class="chip"><span id="selectNameDaily"></span> · °C</p>
             </div>
-
             <ol id="dailyForecastList" class="px-2 py-1.5 sm:px-3" role="list"></ol>
-
         </section>
 
 
@@ -531,9 +470,7 @@
                     </div>
 
                     <!--=======#5-1-2 COMPASS SVG =======-->
-                    <div id="windCompass" class="grid place-items-center">
-
-                    </div>
+                    <div id="windCompass" class="grid place-items-center"></div>
 
                     <!--=======#5-1-3 DETAILS =======-->
                     <div class="mt-auto space-y-2 border-t border-border/50 pt-3 text-xs">
@@ -746,17 +683,14 @@
         </section>
     </main>
 
-    <!--==================# FOOTER ==================-->
+    <!--==================#3 FOOTER ==================-->
     <!--==================================================-->
-
     <footer class="border-t border-border/70 bg-background px-5 py-6 sm:px-8">
         <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
 
-
-            <!-- Profile -->
+            <!--==================#3-1 PHOTO & NAME ==================-->
             <div class="flex items-center gap-5">
                 <img src="./assets/images/Avatar2.webp" alt="Ali Mirzaei" class="size-24 rounded-2xl border-2 border-primary/40 object-cover shadow-lg sm:size-28" loading="lazy">
-
                 <div>
                     <h3 class="text-xl font-semibold tracking-wide text-text sm:text-2xl">Ali Mirzaei</h3>
                     <p class="mt-2 text-sm font-medium text-primary">&lt;Frontend Developer/&gt;</p>
@@ -764,8 +698,7 @@
                 </div>
             </div>
 
-
-            <!-- Social Links -->
+            <!--==================#3-2 SOCIALS ==================-->
             <div class="flex items-center gap-3">
                 <a title="GitHub" aria-label="GitHub" href="https://github.com/ali-mirzaei-dev" target="_blank" rel="noopener noreferrer" class="footer-social"><i class="icon"></i></a>
                 <a title="Gmail" aria-label="Gmail" href="mailto:ali.mirzaei.kt@gmail.com" class="footer-social"><i class="icon"></i></a>
@@ -774,12 +707,11 @@
             </div>
         </div>
 
-        <!-- Copyright -->
+        <!--==================#3-3 COPYRIGHT ==================-->
         <div class="mx-auto mt-6 max-w-7xl border-t border-border/50 pt-4 text-center">
             <p class="text-[11px] tracking-wide text-text-secondary">© 2026 Ali Mirzaei. Built with passion.</p>
         </div>
     </footer>
-
 
     <script type="module" src="assets/JavaScript/main.js"></script>
 </body>

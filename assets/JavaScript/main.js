@@ -115,8 +115,6 @@ async function getAPI(url, signal) {
     }
 }
 
-
-
 // ------- VALUES RESET ------- //
 function clearWeatherValues() {
     selectTime.innerText = "--"
@@ -295,7 +293,7 @@ async function openMeteo() {
     dailySunsets = tempAPI.daily.sunset
     dailyPrecipitation = tempAPI.daily.precipitation_sum
     dailyPrecipitationProbability = tempAPI.daily.precipitation_probability_max
-    
+
     dailyMaxWindSpeeds = tempAPI.daily.wind_speed_10m_max
 
     latitude = tempAPI.latitude
@@ -1255,7 +1253,6 @@ globalSearch.addEventListener("input", async () => {
         }
 
     }, 500)
-
 })
 
 // ------- SUGGESTION LIST GENERATOR ------- //
@@ -1269,7 +1266,6 @@ function searchSuggestionList() {
 
         return
     }
-
 
     for (let i = 0; i < dataForward.features.length; i++) {
 
@@ -1315,7 +1311,6 @@ function searchSuggestionList() {
             </svg>`
 
         searchResults.append(_li2)
-
     }
 }
 
@@ -1360,8 +1355,6 @@ function chooseCity(element) {
 
             toastMessage.remove()
         })
-
-
 }
 
 // ------- ON LOAD DATA ------- //
